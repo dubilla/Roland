@@ -15,3 +15,6 @@
 /log/*
 !/log/.keep
 /tmp
+
+# Local planning notes.
+/backlog.md
