@@ -1,3 +1,4 @@
+<% editable = @entry.user == current_user && !@entry.tournament.locked? %>
 <h2><%= @entry.name %> Entry</h2>
 <h3>Score: <%= @entry.score.points %></h3>
 
@@ -36,14 +37,14 @@
         <ul class="entrants">
           <li class="entrant-name">
             <%= render partial: "pick", locals: {pick: p1} %>
-            <% if !@entry.tournament.locked? %>
+            <% if editable %>
               <%= link_to "Edit Pick", edit_pick_path(p1), class: "edit-pick" %>
             <% end %>
           </li>
           <li class="entrant-name">
             <% if p2.present? %>
               <%= render partial: "pick", locals: {pick: p2} %>
-              <% if !@entry.tournament.locked? %>
+              <% if editable %>
                 <%= link_to "Edit Pick", edit_pick_path(p2), class: "edit-pick" %>
               <% end %>
             <% end %>
