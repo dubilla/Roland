@@ -3,7 +3,12 @@
 <ul>
   <% @tournament.matchups.each do |m| %>
     <li>
-      <%= link_to m.opponents.map{|o| o.entrant.player_name }.join(' v '), edit_matchup_path(m)  %>
+      <% names = m.opponents.map { |o| o.entrant.player_name }.join(' v ') %>
+      <% if current_user.admin? %>
+        <%= link_to names, edit_matchup_path(m) %>
+      <% else %>
+        <%= names %>
+      <% end %>
       <br />
       <% if m.winner.present? %>
         Winner: <%= m.winner.player_name %>

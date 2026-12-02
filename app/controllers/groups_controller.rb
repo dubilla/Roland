@@ -1,4 +1,6 @@
 class GroupsController < ApplicationController
+  before_action :require_admin!, only: [:new, :create]
+
   def index
     @groups = Group.all
   end

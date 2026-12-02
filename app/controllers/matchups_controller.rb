@@ -1,4 +1,6 @@
 class MatchupsController < ApplicationController
+  before_action :require_admin!
+
   def edit
     @matchup = Matchup.find(params[:id])
   end

@@ -1,4 +1,6 @@
 class EntrantsController < ApplicationController
+  before_action :require_admin!
+
   def new
     @entrant = Entrant.new
     @tournaments = Tournament.all

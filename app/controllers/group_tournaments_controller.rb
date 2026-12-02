@@ -1,4 +1,6 @@
 class GroupTournamentsController < ApplicationController
+  before_action :require_admin!, only: [:create]
+
   def create
     @group_tournament = GroupTournament.new(group_tournament_params)
     @group_tournament.save
