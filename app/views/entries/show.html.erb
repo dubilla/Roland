@@ -1,5 +1,6 @@
 <% editable = @entry.user == current_user && !@entry.tournament.locked? %>
 <h2><%= @entry.name %> Entry</h2>
+<%= pick_lock_status(@entry.tournament) %>
 <h3>Score: <%= @entry.score.points %></h3>
 
 <h4>Bracket</h4>

@@ -5,7 +5,7 @@ Trestle.resource(:tournaments) do
 
    table do
      column :name
-     column :start_date
+     column :starts_at
      column :locked
      column :created_at, align: :center
      actions
@@ -13,7 +13,7 @@ Trestle.resource(:tournaments) do
 
    form do |tournament|
      text_field :name
-     date_field :start_date
+     datetime_field :starts_at, label: "Starts at (ET)"
      check_box :locked
 
      #row do
@@ -30,6 +30,6 @@ Trestle.resource(:tournaments) do
   #   http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters
   #
    params do |params|
-     params.require(:tournament).permit(:name, :start_date, :locked)
+     params.require(:tournament).permit(:name, :starts_at, :locked)
    end
 end

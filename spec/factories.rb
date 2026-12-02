@@ -16,6 +16,7 @@ FactoryBot.define do
 
   factory :tournament do
     name 'The French Open'
+    starts_at { 1.day.from_now }
   end
 
   factory :group_tournament

@@ -1,11 +1,12 @@
 class EntriesController < ApplicationController
+  before_action :load_unlocked_group_tournament!, only: [:new, :create]
+
   def new
     @entry = Entry.new
   end
 
   def create
-    group_tournament = GroupTournament.find(params[:group_tournament_id])
-    @entry = group_tournament.entries.build(entry_params)
+    @entry = @group_tournament.entries.build(entry_params)
     @entry.user = current_user
     @entry.tournament.slots.sort_by(&:id).each do |s|
       @entry.picks.build(slot: s)
@@ -26,16 +27,25 @@ class EntriesController < ApplicationController
 
   def destroy
     entry = Entry.find(params[:id])
-    if entry.user == current_user
+    if entry.user != current_user
+      redirect_to entry.group_tournament, alert: "You can only delete your own entry."
+    elsif entry.tournament.locked?
+      redirect_to entry.group_tournament, alert: "Picks are locked, so entries can't be deleted."
+    else
       entry.destroy
       flash[:notice] = "Entry deleted"
       redirect_to entry.group_tournament
-    else
-      redirect_to entry.group_tournament, alert: "You can only delete your own entry."
     end
   end
 
   private
+
+  def load_unlocked_group_tournament!
+    @group_tournament = GroupTournament.find(params[:group_tournament_id])
+    if @group_tournament.tournament.locked?
+      redirect_to @group_tournament, alert: "Picks are locked, so new entries can't be created."
+    end
+  end
 
   def entry_params
     params.require(:entry).permit(:name)

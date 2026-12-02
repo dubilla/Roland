@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.feature "Group Tournaments", type: :feature do
   let(:group) { create :group }
-  let!(:tournament) { create :tournament, name: "The French Open", start_date: Date.tomorrow }
+  let!(:tournament) { create :tournament, name: "The French Open", starts_at: 1.day.from_now }
 
   context "non-admin" do
     let(:user) { create :user }

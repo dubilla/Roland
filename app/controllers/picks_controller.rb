@@ -1,5 +1,6 @@
 class PicksController < ApplicationController
   before_action :require_own_pick!
+  before_action :require_unlocked!
 
   def edit
     @entrants = Slot.includes(matchup: :opponents).find(@pick.slot.subtree_ids).map(&:matchup).compact.flat_map(&:entrants)
@@ -20,6 +21,12 @@ class PicksController < ApplicationController
     @pick = Pick.find(params[:id])
     unless @pick.entry.user == current_user
       redirect_to @pick.entry.group_tournament, alert: "You can only change your own picks."
+    end
+  end
+
+  def require_unlocked!
+    if @pick.entry.tournament.locked?
+      redirect_to @pick.entry, alert: "Picks are locked."
     end
   end
 
