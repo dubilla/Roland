@@ -4,7 +4,7 @@ RSpec.feature "Admin access", type: :feature do
   let(:user) { create :user }
   let(:admin) { create :admin }
   let!(:group) { create :group, name: "Open Group" }
-  let!(:tournament) { create :tournament, name: "French Open", start_date: Date.tomorrow }
+  let!(:tournament) { create :tournament, name: "French Open", starts_at: 1.day.from_now }
   let(:slot) { create :slot, tournament: tournament }
   let(:matchup) { create :matchup, slot: slot }
   let(:steffi) { create :player, first_name: "Steffi", last_name: "Graff" }
