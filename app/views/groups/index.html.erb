@@ -12,7 +12,7 @@
   <span>There are no groups</span>
 <% end %>
 
-<% if user_signed_in? && current_user.admin? %>
+<% if current_user.admin? %>
   <%= link_to 'Create a group', new_group_path %>
 <% end %>
 

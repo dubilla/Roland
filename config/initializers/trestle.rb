@@ -59,9 +59,12 @@ Trestle.configure do |config|
 
   # Register callbacks to run before, after or around all Trestle actions.
   #
-  # config.before_action do |controller|
-  #   Rails.logger.debug("Before action")
-  # end
+  config.before_action do |controller|
+    controller.authenticate_user!
+    unless controller.performed? || controller.current_user.admin?
+      controller.redirect_to controller.main_app.groups_path, alert: "Only admins can do that."
+    end
+  end
   #
   # config.after_action do |controller|
   #   Rails.logger.debug("After action")

@@ -4,4 +4,10 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
 
   before_action :authenticate_user!
+
+  private
+
+  def require_admin!
+    redirect_to groups_path, alert: "Only admins can do that." unless current_user.admin?
+  end
 end

@@ -1,4 +1,6 @@
 class OpponentsController < ApplicationController
+  before_action :require_admin!
+
   def new
     @opponent = Opponent.new
     @matchups = Matchup.all
