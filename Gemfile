@@ -54,7 +54,6 @@ end
 
 group :test do
   gem 'capybara', '~> 2.18'
-  gem 'poltergeist'
   gem 'factory_bot', '~> 4.8'
   gem 'capybara-screenshot'
 end
