@@ -84,3 +84,7 @@ A tennis bracket pool: users join groups, fill out brackets for tournaments and 
 ## Tests
 
 Specs live in `spec/` (RSpec + Capybara feature specs on rack_test). Feature specs sign in with `login_as(user, scope: :user)`; every app page requires sign-in.
+
+## Deploy
+
+Fly app `roland-pool` (region `iad`), built from the `Dockerfile` with `fly deploy --remote-only`. The release command runs `db:migrate`. Secrets: `DATABASE_URL`, `SECRET_KEY_BASE`. Make an existing user an admin with `fly ssh console -a roland-pool -C "bundle _1.17.3_ exec rake users:make_admin[you@example.com]"`.
