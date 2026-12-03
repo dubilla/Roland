@@ -6,7 +6,7 @@
 <h4>Bracket</h4>
 <article>
   <div class="round round1 matchups">
-    <% @entry.tournament.matchups.each do |m| %>
+    <% @entry.tournament.matchups.sort_by(&:id).each do |m| %>
       <section>
         <p class="slot-name">
           <%= m.slot_name %>
@@ -14,7 +14,7 @@
         <ul class="entrants">
           <% m.opponents.each do |o| %>
             <li class="entrant-name">
-              <%= o.entrant.player_name %>
+              <%= o.entrant.display_name %>
             </li>
           <% end %>
         </ul>
@@ -29,7 +29,7 @@
     <% end %>
     <% if depth != p1.slot.depth %>
       <% depth = p1.slot.depth %>
-      <div class="round round<%= 8 - p1.slot.depth %>">
+      <div class="round round<%= @entry.tournament.slot_depth - p1.slot.depth + 2 %>">
     <% end %>
       <section>
         <p class="slot-name">

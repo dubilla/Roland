@@ -5,8 +5,21 @@ class Entrant < ActiveRecord::Base
   has_many :opponents, inverse_of: :opponent
   has_many :matchups, through: :opponents
 
-  delegate :name, to: :player, prefix: true
   delegate :name, to: :tournament, prefix: true
 
-  alias_attribute :name, :player_name
+  validate :name_or_player_present
+
+  def name
+    self[:name].presence || player&.name
+  end
+
+  def display_name
+    seed ? "(#{seed}) #{name}" : name
+  end
+
+  private
+
+  def name_or_player_present
+    errors.add(:name, "can't be blank") if self[:name].blank? && player.nil?
+  end
 end

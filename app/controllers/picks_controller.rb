@@ -47,10 +47,10 @@ class PicksController < ApplicationController
   end
 
   def slots
-    @slots ||= root_slot.path.reverse[0..(6 - @pick.slot.depth)]
+    @slots ||= root_slot.path.reverse[0..(root_slot.depth - @pick.slot.depth)]
   end
 
   def root_slot
-    Slot.joins(:tournament).joins(matchup: :entrants).uniq.where("entrants.id = ?", pick_params[:entrant_id]).first
+    Slot.joins(:tournament).joins(matchup: :entrants).uniq.where("entrants.id = ?", pick_params[:entrant_id]).order("slots.id").first
   end
 end

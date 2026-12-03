@@ -7,6 +7,13 @@ Trestle.resource(:tournaments) do
      column :name
      column :starts_at
      column :locked
+     column :draw do |tournament|
+       if tournament.slots.empty?
+         link_to "Paste in the draw", main_app.new_tournament_draw_path(tournament)
+       else
+         link_to "View draw", main_app.tournament_path(tournament)
+       end
+     end
      column :created_at, align: :center
      actions
    end

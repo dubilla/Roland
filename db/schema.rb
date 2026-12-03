@@ -11,14 +11,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20261201000000) do
+ActiveRecord::Schema.define(version: 20261202000000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
   create_table "entrants", force: :cascade do |t|
-    t.integer "player_id",     null: false
+    t.integer "player_id"
     t.integer "tournament_id"
+    t.string  "name"
+    t.integer "seed"
   end
 
   add_index "entrants", ["player_id"], name: "index_entrants_on_player_id", using: :btree
