@@ -4,7 +4,8 @@ Trestle.resource(:entrants) do
   end
 
    table do
-     column :player
+     column :name
+     column :seed
      column :tournament
      actions
    end

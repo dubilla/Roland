@@ -1,6 +1,7 @@
 class Tournament < ActiveRecord::Base
   has_many :groups, through: :group_tournaments
   has_many :slots
+  has_many :entrants
   has_many :matchups, through: :slots
 
   validates :starts_at, presence: true

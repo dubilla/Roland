@@ -1,9 +1,13 @@
 <h2><%= @tournament.name %></h2>
 
+<% if current_user.admin? && @tournament.slots.empty? %>
+  <p><%= link_to "Paste in the draw", new_tournament_draw_path(@tournament) %></p>
+<% end %>
+
 <ul>
-  <% @tournament.matchups.each do |m| %>
+  <% @tournament.matchups.order(:id).each do |m| %>
     <li>
-      <% names = m.opponents.map { |o| o.entrant.player_name }.join(' v ') %>
+      <% names = m.opponents.map { |o| o.entrant.display_name }.join(' v ') %>
       <% if current_user.admin? %>
         <%= link_to names, edit_matchup_path(m) %>
       <% else %>
@@ -11,7 +15,7 @@
       <% end %>
       <br />
       <% if m.winner.present? %>
-        Winner: <%= m.winner.player_name %>
+        Winner: <%= m.winner.display_name %>
       <% end %>
     </li>
   <% end %>

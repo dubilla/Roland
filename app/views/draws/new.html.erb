@@ -1,0 +1,24 @@
+<h2>Paste in the <%= @tournament.name %> draw</h2>
+
+<p>One entrant per line, top of the draw to the bottom. Put a seed in front if they have one. Lines 1 and 2 play each other in the first round, then 3 and 4, and so on.</p>
+
+<pre>1 Jannik Sinner
+Qualifier
+Learner Tien
+...</pre>
+
+<% if @draw.errors.any? %>
+  <ul class="alert">
+    <% @draw.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_for @draw, url: tournament_draw_path(@tournament), method: :post do |f| %>
+  <p>
+    <%= f.label :entrants, "Entrants" %><br />
+    <%= f.text_area :entrants, rows: 20, cols: 40 %>
+  </p>
+  <%= f.submit "Save Draw", data: { disable_with: "Saving..." } %>
+<% end %>

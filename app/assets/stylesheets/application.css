@@ -136,3 +136,7 @@ article section {
 .entrant-name {
   padding: 0.25em;
 }
+
+input[type="submit"], button {
+  cursor: pointer;
+}
