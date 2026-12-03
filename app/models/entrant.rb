@@ -1,6 +1,6 @@
-class Entrant < ActiveRecord::Base
+class Entrant < ApplicationRecord
   belongs_to :tournament
-  belongs_to :player
+  belongs_to :player, optional: true
   has_many :picks
   has_many :opponents, inverse_of: :opponent
   has_many :matchups, through: :opponents

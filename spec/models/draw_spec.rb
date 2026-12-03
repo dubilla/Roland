@@ -85,7 +85,8 @@ end
 
 RSpec.describe Entrant do
   it "needs a name or a player" do
-    expect(Entrant.new(tournament: create(:tournament))).not_to be_valid
-    expect(Entrant.new(name: "Qualifier")).to be_valid
+    tournament = create(:tournament)
+    expect(Entrant.new(tournament: tournament)).not_to be_valid
+    expect(Entrant.new(tournament: tournament, name: "Qualifier")).to be_valid
   end
 end

@@ -23,11 +23,15 @@ FactoryBot.define do
 
   factory :entry
 
-  factory :slot
+  factory :slot do
+    tournament
+  end
 
   factory :pick
 
-  factory :entrant
+  factory :entrant do
+    tournament
+  end
 
   factory :matchup
 

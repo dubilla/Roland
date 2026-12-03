@@ -2,13 +2,13 @@ source 'https://rubygems.org'
 ruby '2.7.8'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 4.2.11'
+gem 'rails', '~> 5.0.7'
 # Use SCSS for stylesheets
 gem 'sass-rails', '~> 5.0'
 # Use Uglifier as compressor for JavaScript assets
 gem 'uglifier', '>= 1.3.0'
 # Use CoffeeScript for .coffee assets and views
-gem 'coffee-rails', '~> 4.1.0'
+gem 'coffee-rails', '~> 4.2'
 # See https://github.com/rails/execjs#readme for more supported runtimes
 # gem 'therubyracer', platforms: :ruby
 
@@ -27,11 +27,10 @@ gem 'puma', '~> 5.6'
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development
 
-gem 'pg', '~> 0.2'
+gem 'pg', '~> 0.18'
 gem 'devise'
 gem 'ancestry'
 gem 'httparty'
-gem 'rails_12factor'
 gem 'trestle'
 
 group :development, :test do
@@ -45,7 +44,8 @@ end
 
 group :development do
   # Access an IRB console on exception pages or by using <%= console %> in views
-  gem 'web-console', '~> 2.0'
+  gem 'web-console', '~> 3.7'
+  gem 'listen', '~> 3.0'
 
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'spring', '~> 2.1'
@@ -57,9 +57,8 @@ group :test do
   gem 'capybara-screenshot'
 end
 
-# Rails 4.2 calls BigDecimal.new, which bigdecimal 2.0 removed.
+# ActiveSupport 5.x passes the quirks_mode option to JSON.generate, which json 3 rejects.
+gem 'json', '~> 2.7'
+
+# Rails 5.0 calls BigDecimal.new, which bigdecimal 2.0 removed.
 gem 'bigdecimal', '~> 1.4.4'
-# Newer json releases reject the quirks_mode option ActiveSupport 4.2 passes to JSON.parse.
-gem 'json', '~> 2.7.0'
-# Newer ffi releases ship arm64 builds that require Ruby 3.0; Bundler 1.17 picks them anyway.
-gem 'ffi', '~> 1.15.5'
