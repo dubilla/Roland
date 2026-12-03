@@ -1,10 +1,9 @@
 class EntrantsController < ApplicationController
   before_action :require_admin!
+  before_action :load_choices, only: [:new, :create]
 
   def new
     @entrant = Entrant.new
-    @tournaments = Tournament.all
-    @players = Player.all
   end
 
   def create
@@ -21,6 +20,11 @@ class EntrantsController < ApplicationController
   end
 
   private
+
+  def load_choices
+    @tournaments = Tournament.all
+    @players = Player.all
+  end
 
   def entrant_params
     params.require(:entrant).permit(:player_id, :tournament_id)

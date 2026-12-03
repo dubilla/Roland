@@ -1,4 +1,4 @@
-class Slot < ActiveRecord::Base
+class Slot < ApplicationRecord
   belongs_to :tournament
   has_ancestry
   has_one :matchup

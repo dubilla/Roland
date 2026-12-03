@@ -1,4 +1,4 @@
-class GroupTournament < ActiveRecord::Base
+class GroupTournament < ApplicationRecord
   has_many :entries
   belongs_to :group
   belongs_to :tournament

@@ -51,6 +51,6 @@ class PicksController < ApplicationController
   end
 
   def root_slot
-    Slot.joins(:tournament).joins(matchup: :entrants).uniq.where("entrants.id = ?", pick_params[:entrant_id]).order("slots.id").first
+    Slot.joins(:tournament).joins(matchup: :entrants).distinct.where("entrants.id = ?", pick_params[:entrant_id]).order("slots.id").first
   end
 end

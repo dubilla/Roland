@@ -1,4 +1,4 @@
-class Group < ActiveRecord::Base
+class Group < ApplicationRecord
   has_many :group_tournaments
   has_many :tournaments, through: :group_tournaments
   has_many :group_memberships

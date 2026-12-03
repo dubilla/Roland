@@ -1,4 +1,4 @@
-class Opponent < ActiveRecord::Base
+class Opponent < ApplicationRecord
   belongs_to :matchup
   belongs_to :entrant
 

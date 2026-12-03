@@ -1,4 +1,4 @@
-class Player < ActiveRecord::Base
+class Player < ApplicationRecord
   has_many :opponents
 
   validates :external_id, uniqueness: true, presence: true
