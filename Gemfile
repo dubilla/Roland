@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 ruby '2.7.8'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 5.1.7'
+gem 'rails', '~> 5.2.8'
 # Use SCSS for stylesheets
 gem 'sass-rails', '~> 5.0'
 # Use Uglifier as compressor for JavaScript assets
@@ -27,7 +27,7 @@ gem 'puma', '~> 5.6'
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development
 
-gem 'pg', '~> 0.18'
+gem 'pg', '~> 1.5'
 gem 'devise'
 gem 'ancestry'
 gem 'httparty'
@@ -52,13 +52,10 @@ group :development do
 end
 
 group :test do
-  gem 'capybara', '~> 2.18'
-  gem 'factory_bot', '~> 4.8'
+  gem 'capybara', '~> 3.35'
+  gem 'factory_bot', '~> 5.2'
   gem 'capybara-screenshot'
 end
 
 # ActiveSupport 5.x passes the quirks_mode option to JSON.generate, which json 3 rejects.
 gem 'json', '~> 2.7'
-
-# Rails 5.0 calls BigDecimal.new, which bigdecimal 2.0 removed.
-gem 'bigdecimal', '~> 1.4.4'

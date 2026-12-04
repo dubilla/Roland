@@ -6,7 +6,7 @@ RSpec.feature "Picks", type: :feature do
   let(:player1) { create :player, first_name: "Clemson" }
   let(:player2) { create :player, first_name: "Alabama" }
   let(:player3) { create :player, first_name: "Georgia" }
-  let(:player4) { create :player, first_name: "Oklahaoma" }
+  let(:player4) { create :player, first_name: "Oklahoma" }
   let(:player5) { create :player, first_name: "Ohio State" }
   let(:player6) { create :player, first_name: "USC" }
   let(:player7) { create :player, first_name: "Auburn" }
@@ -80,7 +80,7 @@ RSpec.feature "Picks", type: :feature do
   end
 
   def and_i_only_see_the_possible_opponents
-    expect(page).to have_select "Winner", ["Clemson", "Alabama", "Georgia", "Oklahoma"]
+    expect(page).to have_select "Winner", options: ["Select Winner", "Clemson", "Alabama", "Georgia", "Oklahoma"]
   end
 
   def make_a_pick
