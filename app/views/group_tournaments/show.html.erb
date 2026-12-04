@@ -25,7 +25,7 @@
       </td>
       <td>
         <% if entry.user == current_user && !entry.tournament.locked? %>
-          <%= link_to 'Delete', group_tournament_entry_path(entry.group_tournament, entry), method: :delete, data: { confirm: "Are you sure?" } %>
+          <%= button_to 'Delete', group_tournament_entry_path(entry.group_tournament, entry), method: :delete, data: { confirm: "Are you sure?" } %>
         <% end %>
     </tr>
   <% end %>

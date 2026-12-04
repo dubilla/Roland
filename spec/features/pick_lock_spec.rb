@@ -21,7 +21,7 @@ RSpec.feature "Pick lock", type: :feature do
       visit group_tournament_path(group_tournament)
       expect(page).to have_css "time[datetime='2027-01-16T19:00:00-05:00']", text: "Sat Jan 16, 7:00 PM ET"
       expect(page).to have_text "Picks lock Sat Jan 16, 7:00 PM ET"
-      expect(page).to have_link "Delete"
+      expect(page).to have_button "Delete"
 
       click_link "View"
       expect(page).to have_text "Picks lock Sat Jan 16, 7:00 PM ET"
@@ -35,7 +35,7 @@ RSpec.feature "Pick lock", type: :feature do
     scenario "my picks and entry are locked" do
       visit group_tournament_path(group_tournament)
       expect(page).to have_text "Picks locked"
-      expect(page).to have_no_link "Delete"
+      expect(page).to have_no_button "Delete"
 
       click_link "View"
       expect(page).to have_text "Picks locked"

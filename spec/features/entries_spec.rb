@@ -47,7 +47,7 @@ RSpec.feature "Entries", type: :feature do
     end
 
     def i_can_delete_my_entry
-      click_link 'Delete'
+      click_button 'Delete'
     end
 
     def and_i_no_longer_see_it
