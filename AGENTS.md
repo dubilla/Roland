@@ -73,7 +73,7 @@ Next.js idioms first; where Next is unopinionated, Rails naming. API: HTTP verbs
 
 A tennis bracket pool: users join groups, fill out brackets for tournaments and are scored as admins mark match winners. Rails app with Devise for accounts, Trestle for `/admin` and ancestry for the slot tree.
 
-## Local setup (Ruby 2.7.8, Rails 5.2)
+## Local setup (Ruby 2.7.8, Rails 6.1)
 
 - Ruby 2.7.8 via rbenv, Bundler 2.4.22, Postgres 16 from Homebrew.
 - Point pg at Homebrew's libpq before `bundle install`: `bundle config set --local build.pg --with-pg-config=$(brew --prefix postgresql@16)/bin/pg_config`.
