@@ -1,21 +1,21 @@
 FactoryBot.define do
   factory :user do
-    email 'test@test.com'
-    password 'asdfjkl'
+    email { 'test@test.com' }
+    password { 'asdfjkl' }
   end
 
   factory :admin, class: User do
-    admin true
-    email 'admin@test.com'
-    password 'asdfjkl'
+    admin { true }
+    email { 'admin@test.com' }
+    password { 'asdfjkl' }
   end
 
   factory :group do
-    name 'Group Name'
+    name { 'Group Name' }
   end
 
   factory :tournament do
-    name 'The French Open'
+    name { 'The French Open' }
     starts_at { 1.day.from_now }
   end
 
