@@ -2,7 +2,7 @@ FROM ruby:2.7.8-slim-bullseye
 
 RUN printf 'deb http://archive.debian.org/debian bullseye main\ndeb http://archive.debian.org/debian-security bullseye-security main\n' > /etc/apt/sources.list && \
     apt-get -o Acquire::Check-Valid-Until=false update -qq && \
-    apt-get install --no-install-recommends -y build-essential libpq-dev nodejs && \
+    apt-get install --no-install-recommends -y build-essential libpq-dev && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

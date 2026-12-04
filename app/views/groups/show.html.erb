@@ -31,7 +31,7 @@
     <h3>Available Tournaments</h3>
     <% Tournament.unstarted.each do |tournament| %>
       <span><%= tournament.name %> - <%= local_time_tag(tournament.starts_at) %></span>
-      <%= link_to "Add tournament to group", group_tournaments_path(group_id: @group.id, tournament_id: tournament.id), method: :post %>
+      <%= button_to "Add tournament to group", group_tournaments_path, params: { group_id: @group.id, tournament_id: tournament.id } %>
     <% end %>
   </div>
 <% end %>

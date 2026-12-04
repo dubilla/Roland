@@ -15,6 +15,8 @@ Bundler.require(*Rails.groups)
 
 module Roland
   class Application < Rails::Application
+    config.load_defaults 7.0
+
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration should go into files in config/initializers
     # -- all .rb files in that directory are automatically loaded.
@@ -26,8 +28,5 @@ module Roland
     # The default locale is :en and all translations from config/locales/*.rb,yml are auto loaded.
     # config.i18n.load_path += Dir[Rails.root.join('my', 'locales', '*.{rb,yml}').to_s]
     # config.i18n.default_locale = :de
-
-    config.autoloader = :zeitwerk
-    config.active_record.belongs_to_required_by_default = true
   end
 end
