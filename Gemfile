@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 ruby '2.7.8'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 6.0.6'
+gem 'rails', '~> 6.1.7'
 # Use SCSS for stylesheets
 gem 'sass-rails', '~> 6.0'
 # Use Uglifier as compressor for JavaScript assets
@@ -57,5 +57,5 @@ group :test do
   gem 'capybara-screenshot'
 end
 
-# ActiveSupport 5.x passes the quirks_mode option to JSON.generate, which json 3 rejects.
+# ActiveSupport passes the quirks_mode option to JSON.generate, which json 3 rejects.
 gem 'json', '~> 2.7'
