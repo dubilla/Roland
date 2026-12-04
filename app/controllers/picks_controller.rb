@@ -37,7 +37,7 @@ class PicksController < ApplicationController
   def save_picks
     ActiveRecord::Base.transaction do
       picks.each do |p|
-        p.update_attributes(pick_params)
+        p.update(pick_params)
       end
     end
   end
