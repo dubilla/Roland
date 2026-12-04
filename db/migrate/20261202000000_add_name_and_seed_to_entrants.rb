@@ -1,4 +1,4 @@
-class AddNameAndSeedToEntrants < ActiveRecord::Migration
+class AddNameAndSeedToEntrants < ActiveRecord::Migration[4.2]
   def change
     add_column :entrants, :name, :string
     add_column :entrants, :seed, :integer

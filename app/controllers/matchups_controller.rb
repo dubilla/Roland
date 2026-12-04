@@ -7,7 +7,7 @@ class MatchupsController < ApplicationController
 
   def update
     matchup = Matchup.find(params[:id])
-    matchup.update_attributes(update_params)
+    matchup.update(update_params)
     if matchup.save
       redirect_to tournament_path(matchup.tournament)
     else

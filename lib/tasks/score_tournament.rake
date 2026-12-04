@@ -6,7 +6,7 @@ namespace :score_tournament do
       e.picks.each do |p|
         winner = p.slot.matchup.opponents.where(winner: true).first
         if winner.present?
-          p.update_attributes(winner: (winner.entrant == p.entrant))
+          p.update(winner: (winner.entrant == p.entrant))
         end
         winner = nil
       end

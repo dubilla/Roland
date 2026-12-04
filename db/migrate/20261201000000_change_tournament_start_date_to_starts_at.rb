@@ -1,4 +1,4 @@
-class ChangeTournamentStartDateToStartsAt < ActiveRecord::Migration
+class ChangeTournamentStartDateToStartsAt < ActiveRecord::Migration[4.2]
   def up
     execute <<-SQL
       ALTER TABLE tournaments

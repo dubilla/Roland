@@ -1,4 +1,4 @@
-class AddTournaments < ActiveRecord::Migration
+class AddTournaments < ActiveRecord::Migration[4.2]
   def change
     create_table :tournaments do |t|
       t.string :name

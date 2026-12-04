@@ -1,4 +1,4 @@
-class ChangeOpponents < ActiveRecord::Migration
+class ChangeOpponents < ActiveRecord::Migration[4.2]
   def change
     rename_table :opponents, :entrants
     rename_table :matchup_opponents, :opponents
