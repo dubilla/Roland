@@ -1,32 +1,40 @@
-<h2><%= @group_tournament.tournament_name %></h2>
-<%= pick_lock_status(@group_tournament.tournament) %>
+<% tournament = @group_tournament.tournament %>
+<% content_for :title, @group_tournament.tournament_name %>
+<% mine = @group_tournament.entries.find { |entry| entry.user == current_user } %>
 
-<% if !@group_tournament.tournament.locked? && !@group_tournament.entries.map(&:user).include?(current_user) %>
-  <%= link_to 'Create an entry', new_group_tournament_entry_path(@group_tournament) %>
-<% end %>
+<%= render "ui/page_header", eyebrow: link_to(@group_tournament.group.name, group_path(@group_tournament.group)), title: @group_tournament.tournament_name,
+      lede: pick_lock_status(tournament),
+      actions: (render("ui/button", label: "Fill out a bracket", href: new_group_tournament_entry_path(@group_tournament)) unless tournament.locked? || mine || @group_tournament.entries.none?) %>
 
-<h4>Entries</h4>
-<table>
-  <% @group_tournament.entries.each do |entry| %>
-    <tr>
-      <td>
-        <%= entry.name %>
-        &nbsp;
-        &nbsp;
-        &nbsp;
-        &nbsp;
-      </td>
-      <td>
-        <% if (entry.user == current_user) || entry.tournament.locked? %>
-          <%= link_to "View", group_tournament_entry_path(entry.group_tournament, entry) %>
-        <% end %>
-        &nbsp;
-        &nbsp;
-      </td>
-      <td>
-        <% if entry.user == current_user && !entry.tournament.locked? %>
-          <%= button_to 'Delete', group_tournament_entry_path(entry.group_tournament, entry), method: :delete, data: { confirm: "Are you sure?" } %>
-        <% end %>
-    </tr>
+<% if @group_tournament.entries.any? %>
+  <%= render "ui/table", label: "Brackets" do %>
+    <thead>
+      <tr><th scope="col">Bracket</th><th scope="col">Player</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      <% @group_tournament.entries.each do |entry| %>
+        <% own = entry.user == current_user %>
+        <tr>
+          <td><strong><%= entry.name %></strong> <% if own %><%= render "ui/badge", label: "Yours", tone: "accent" %><% end %></td>
+          <td><%= entry.user.email %></td>
+          <td class="table-actions">
+            <% if own || tournament.locked? %>
+              <%= render "ui/button", label: (own && !tournament.locked? ? "Edit" : "View"), href: group_tournament_entry_path(@group_tournament, entry), variant: "secondary", size: "sm" %>
+            <% end %>
+            <% if own && !tournament.locked? %>
+              <%= render "ui/button", label: "Delete", href: group_tournament_entry_path(@group_tournament, entry), method: :delete, variant: "danger", size: "sm",
+                    data: { confirm: "Delete #{entry.name}? Your picks go with it." } %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
   <% end %>
-</ul>
+  <% unless tournament.locked? %>
+    <p class="page-note">Everyone's picks are hidden until picks lock.</p>
+  <% end %>
+<% else %>
+  <%= render "ui/empty_state", title: "No brackets yet",
+        body: (tournament.locked? ? "Picks locked before anyone filled out a bracket." : "Be the first to fill one out. Nobody sees your picks until they lock."),
+        action: (render("ui/button", label: "Fill out a bracket", href: new_group_tournament_entry_path(@group_tournament)) unless tournament.locked?) %>
+<% end %>

@@ -48,3 +48,7 @@
 .card > .card-header + .list {
   margin-top: 0;
 }
+
+.card > .list:last-child {
+  border-radius: 0 0 calc(var(--radius-lg) - var(--border-width)) calc(var(--radius-lg) - var(--border-width));
+}

@@ -44,11 +44,11 @@ RSpec.feature "Matchups", type: :feature do
 
     def i_can_score_it
       check "Venus Williams"
-      click_button "Update Matchup"
+      click_button "Save result"
     end
 
     def and_i_see_it_scored
-      expect(page).to have_text "Winner: Venus Williams"
+      within("tr", text: "Steffi Graff v Venus Williams") { expect(page).to have_css ".badge-success", text: "Venus Williams" }
     end
   end
 end

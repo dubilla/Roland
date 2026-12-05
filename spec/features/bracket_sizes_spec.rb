@@ -13,9 +13,9 @@ RSpec.feature "Brackets of any size", type: :feature do
     paste_draw(["1 Ana", "Bea", "Cy", "2 Dee"])
     login_as(user, scope: :user)
     visit group_tournament_path(group_tournament)
-    click_link "Create an entry"
-    fill_in "Name", with: "Tiny"
-    click_button "Create Entry"
+    click_link "Fill out a bracket", match: :first
+    fill_in "Bracket name", with: "Tiny"
+    click_button "Start picking"
     entry = Entry.find_by!(name: "Tiny")
 
     visit group_tournament_entry_path(group_tournament, entry)

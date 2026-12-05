@@ -9,7 +9,7 @@ RSpec.feature "API tokens", type: :feature do
 
     fill_in "Name", with: "My laptop"
     click_button "Create token"
-    plaintext = find(".new-token pre", match: :first).text
+    plaintext = find(".code-block").text
     expect(ApiToken.authenticate(plaintext).user).to eq admin
 
     visit api_tokens_path

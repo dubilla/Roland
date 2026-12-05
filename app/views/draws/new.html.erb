@@ -1,24 +1,19 @@
-<h2>Paste in the <%= @tournament.name %> draw</h2>
+<% content_for :title, "Paste in the draw" %>
 
-<p>One entrant per line, top of the draw to the bottom. Put a seed in front if they have one. Lines 1 and 2 play each other in the first round, then 3 and 4, and so on.</p>
+<%= render "ui/page_header", eyebrow: @tournament.name, title: "Paste in the draw",
+      lede: "One entrant per line, from the top of the draw to the bottom. Lines 1 and 2 play each other in the first round, then 3 and 4, and so on." %>
 
-<pre>1 Jannik Sinner
-Qualifier
-Learner Tien
-...</pre>
-
-<% if @draw.errors.any? %>
-  <ul class="alert">
-    <% @draw.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-  </ul>
+<% @draw.errors.full_messages.each do |message| %>
+  <%= render "ui/flash", message: message, tone: "alert" %>
 <% end %>
 
-<%= form_for @draw, url: tournament_draw_path(@tournament), method: :post do |f| %>
-  <p>
-    <%= f.label :entrants, "Entrants" %><br />
-    <%= f.text_area :entrants, rows: 20, cols: 40 %>
-  </p>
-  <%= f.submit "Save Draw", data: { disable_with: "Saving..." } %>
+<%= render "ui/card" do %>
+  <%= form_with model: @draw, scope: :draw, url: tournament_draw_path(@tournament), method: :post do |f| %>
+    <%= render "ui/form_field", form: f, attribute: :entrants, as: :text_area, label: "Entrants",
+          hint: "Put a seed in front of a name if it has one. The draw needs 2, 4, 8, 16, 32, 64 or 128 lines.",
+          input: { rows: 20, spellcheck: false, placeholder: "1 Jannik Sinner\nQualifier\nLearner Tien\n…" } %>
+    <%= render "ui/form_actions", links: [link_to("Cancel", tournament_path(@tournament))] do %>
+      <%= render "ui/button", label: "Save draw", data: { disable_with: "Saving…" } %>
+    <% end %>
+  <% end %>
 <% end %>

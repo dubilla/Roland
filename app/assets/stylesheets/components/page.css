@@ -25,3 +25,12 @@
   margin-bottom: var(--space-1);
   text-transform: uppercase;
 }
+
+.eyebrow a {
+  color: inherit;
+}
+
+.page-note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

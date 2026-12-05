@@ -1,40 +1,36 @@
-<h2>API tokens</h2>
+<% content_for :title, "API tokens" %>
+
+<%= render "ui/page_header", title: "API tokens", lede: "Tokens let scripts manage tournaments and draws on your behalf." %>
 
 <% if @new_token %>
-  <div class="new-token">
-    <p><strong>Copy this token now. You won't see it again.</strong></p>
-    <pre><%= @new_token %></pre>
-  </div>
+  <%= render "ui/card", title: "Copy this token now", subtitle: "You won't see it again.", accent: true do %>
+    <%= render "ui/code", text: @new_token, label: "New API token" %>
+  <% end %>
 <% end %>
 
-<% if @api_token.errors.any? %>
-  <ul class="alert">
-    <% @api_token.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-  </ul>
-<% end %>
-
-<%= form_for @api_token, url: api_tokens_path do |f| %>
-  <%= f.label :name, "Name" %>
-  <%= f.text_field :name, placeholder: "My laptop" %>
-  <%= f.submit "Create token" %>
+<%= render "ui/card", title: "New token" do %>
+  <%= form_with model: @api_token, url: api_tokens_path do |f| %>
+    <%= render "ui/form_field", form: f, attribute: :name, label: "Name", hint: "Where you'll use it, so you can revoke it later.", input: { placeholder: "My laptop" } %>
+    <%= render "ui/button", label: "Create token" %>
+  <% end %>
 <% end %>
 
 <% if @api_tokens.any? %>
-  <table>
+  <%= render "ui/table", label: "API tokens" do %>
     <thead>
-      <tr><th>Name</th><th>Created</th><th>Last used</th><th></th></tr>
+      <tr><th scope="col">Name</th><th scope="col">Created</th><th scope="col">Last used</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
     </thead>
     <tbody>
       <% @api_tokens.each do |token| %>
         <tr>
-          <td><%= token.name %></td>
+          <td><strong><%= token.name %></strong></td>
           <td><%= local_time_tag(token.created_at) %></td>
           <td><%= token.last_used_at ? local_time_tag(token.last_used_at) : "Never" %></td>
-          <td><%= button_to "Revoke", api_token_path(token), method: :delete, data: { confirm: "Revoke #{token.name}?" } %></td>
+          <td class="table-actions">
+            <%= render "ui/button", label: "Revoke", href: api_token_path(token), method: :delete, variant: "danger", size: "sm", data: { confirm: "Revoke #{token.name}?" } %>
+          </td>
         </tr>
       <% end %>
     </tbody>
-  </table>
+  <% end %>
 <% end %>

@@ -22,11 +22,11 @@ RSpec.feature "Pasting in a draw", type: :feature do
     visit "/admin/tournaments"
     click_link "Paste in the draw"
     fill_in "Entrants", with: "Only\nThree\nLines"
-    click_button "Save Draw"
+    click_button "Save draw"
     expect(page).to have_text "A draw needs 2, 4, 8, 16, 32, 64 or 128 entrants, one per line. This one has 3."
 
     fill_in "Entrants", with: draw
-    click_button "Save Draw"
+    click_button "Save draw"
     expect(page).to have_text "Draw saved: 8 entrants."
     expect(page).to have_link "(1) Jannik Sinner v Qualifier"
     expect(page).to have_link "Alex de Minaur v (2) Carlos Alcaraz"
@@ -41,9 +41,9 @@ RSpec.feature "Pasting in a draw", type: :feature do
     group_tournament = create :group_tournament, group: create(:group), tournament: tournament
     login_as(user, scope: :user)
     visit group_tournament_path(group_tournament)
-    click_link "Create an entry"
-    fill_in "Name", with: "My AO"
-    click_button "Create Entry"
+    click_link "Fill out a bracket", match: :first
+    fill_in "Bracket name", with: "My AO"
+    click_button "Start picking"
     entry = Entry.find_by!(name: "My AO")
 
     visit group_tournament_entry_path(group_tournament, entry)
