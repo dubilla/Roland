@@ -1,0 +1,59 @@
+<%# locals: (accent:) -%>
+<div class="bracket">
+  <div class="round">
+    <h2 class="round-name">Filling out</h2>
+    <div class="round-slots">
+      <section class="bracket-slot" role="radiogroup" aria-label="Sample match">
+        <ul class="entrants">
+          <% [["(1) Jannik Sinner", true], ["Qualifier", false]].each_with_index do |(name, checked), i| %>
+            <li>
+              <label class="contender">
+                <%= radio_button_tag "sg_#{accent}_pick", i, checked, id: "sg_#{accent}_pick_#{i}", class: "visually-hidden" %>
+                <span class="contender-name"><%= name %></span>
+              </label>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+      <section class="bracket-slot" role="radiogroup" aria-label="Undecided match">
+        <ul class="entrants">
+          <% 2.times do |i| %>
+            <li>
+              <label class="contender">
+                <%= radio_button_tag "sg_#{accent}_tbd", "", false, id: "sg_#{accent}_tbd_#{i}", disabled: true, class: "visually-hidden" %>
+                <span class="contender-name"></span>
+              </label>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="round">
+    <h2 class="round-name">Results</h2>
+    <div class="round-slots">
+      <section class="bracket-slot">
+        <ul class="entrants">
+          <%= render "ui/bracket_entrant", name: "(1) Jannik Sinner", result: "won", picked: true %>
+          <%= render "ui/bracket_entrant", name: "Learner Tien", result: "lost" %>
+        </ul>
+      </section>
+      <section class="bracket-slot">
+        <ul class="entrants">
+          <%= render "ui/bracket_entrant", name: "(5) Jack Draper", picked: true %>
+          <%= render "ui/bracket_entrant", name: nil %>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="round round-champion">
+    <h2 class="round-name">Champion</h2>
+    <div class="round-slots">
+      <section class="bracket-slot">
+        <ul class="entrants">
+          <%= render "ui/bracket_entrant", name: "(1) Jannik Sinner", picked: true %>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>

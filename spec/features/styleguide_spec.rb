@@ -6,8 +6,8 @@ RSpec.feature "Styleguide", type: :feature do
     visit styleguide_path
 
     expect(page).to have_css "h1", text: "Styleguide"
-    expect(page).to have_css ".sg-panel[data-accent='clay']", count: 11
-    expect(page).to have_css ".sg-panel[data-accent='volleyball']", count: 11
+    expect(page).to have_css ".sg-panel[data-accent='clay']", count: 13
+    expect(page).to have_css ".sg-panel[data-accent='volleyball']", count: 13
     within first(".sg-panel[data-accent='volleyball']", minimum: 1) do
       expect(page).to have_text "--accent"
       expect(page).to have_text "--color-border-strong"
@@ -16,6 +16,9 @@ RSpec.feature "Styleguide", type: :feature do
     expect(page).to have_css ".form-field-invalid .form-field-error", text: "Group name can't be blank", count: 2
     expect(page).to have_css ".btn.btn-primary", minimum: 2
     expect(page).to have_css ".badge-highlight", text: "Champion", count: 2
+    expect(page).to have_css ".bracket-entrant.is-won", count: 2
+    expect(page).to have_css ".bracket-entrant.is-lost", count: 2
+    expect(page).to have_css ".action-bar", count: 2
   end
 
   scenario "anyone else is turned away" do
