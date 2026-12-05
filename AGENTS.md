@@ -85,6 +85,21 @@ A tennis bracket pool: users join groups, fill out brackets for tournaments and 
 
 Specs live in `spec/` (RSpec + Capybara feature specs on rack_test). Feature specs sign in with `login_as(user, scope: :user)`; every app page requires sign-in.
 
+## Admin API and `bin/roland`
+
+Admins create API tokens at `/api_tokens` (linked from the groups page). `bin/roland` reads the token from `ROLAND_TOKEN` or `~/.config/roland/token` and talks to `ROLAND_URL` (default `https://roland-pool.fly.dev`). Use it, not `fly ssh` + `rails runner`, to manage production data:
+
+```bash
+bin/roland tournaments
+bin/roland tournament 1
+bin/roland create-tournament "Australian Open 2027 Men" "2027-01-16 19:00"   # ET
+bin/roland update-tournament 1 starts_at="2027-01-16 19:00" locked=false
+bin/roland draw 1 draw.txt          # or pipe on stdin; same format as the paste form
+bin/roland delete-draw 1            # only before anyone has an entry
+```
+
+The API lives under `/api` (`app/controllers/api/`), takes `Authorization: Bearer <token>`, and is admin-only.
+
 ## Deploy
 
 Fly app `roland-pool` (region `iad`), built from the `Dockerfile`. CI deploys `main` with `fly deploy --remote-only` after the specs pass (secret `FLY_API_TOKEN`, a Fly deploy token). The release command runs `db:migrate`. Secrets: `DATABASE_URL`, `SECRET_KEY_BASE`. Make an existing user an admin with `fly ssh console -a roland-pool -C "bundle exec rake users:make_admin[you@example.com]"`.

@@ -13,7 +13,8 @@
 <% end %>
 
 <% if current_user.admin? %>
-  <%= link_to 'Create a group', new_group_path %>
+  <p><%= link_to 'Create a group', new_group_path %></p>
+  <p><%= link_to 'API tokens', api_tokens_path %></p>
 <% end %>
 
 <p>
