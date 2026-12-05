@@ -87,7 +87,7 @@ Specs live in `spec/` (RSpec + Capybara feature specs on rack_test). Feature spe
 
 ## Admin API and `bin/roland`
 
-Admins create API tokens at `/api_tokens` (linked from the groups page). `bin/roland` reads the token from `ROLAND_TOKEN` or `~/.config/roland/token` and talks to `ROLAND_URL` (default `https://roland-pool.fly.dev`). Use it, not `fly ssh` + `rails runner`, to manage production data:
+Admins create API tokens at `/api_tokens` (linked from the groups page). `bin/roland` reads the token from `ROLAND_TOKEN` or `~/.config/roland/token` and talks to `ROLAND_URL` (default `https://roland-pool.fly.dev`). Save a new token with `mkdir -p ~/.config/roland && pbpaste > ~/.config/roland/token && chmod 600 ~/.config/roland/token`. Use it, not `fly ssh` + `rails runner`, to manage production data:
 
 ```bash
 bin/roland tournaments
