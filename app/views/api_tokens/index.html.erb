@@ -1,0 +1,44 @@
+<h2>API tokens</h2>
+
+<p>A token lets <code>bin/roland</code> (and Claude, running it for you) set up tournaments and paste draws as you. Treat it like a password.</p>
+
+<% if @new_token %>
+  <div class="new-token">
+    <p><strong>Copy this token now. You won't see it again.</strong></p>
+    <pre><%= @new_token %></pre>
+    <p>Save it where <code>bin/roland</code> looks for it:</p>
+    <pre>mkdir -p ~/.config/roland && pbpaste &gt; ~/.config/roland/token && chmod 600 ~/.config/roland/token</pre>
+  </div>
+<% end %>
+
+<% if @api_token.errors.any? %>
+  <ul class="alert">
+    <% @api_token.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_for @api_token, url: api_tokens_path do |f| %>
+  <%= f.label :name, "Name" %>
+  <%= f.text_field :name, placeholder: "My laptop" %>
+  <%= f.submit "Create token" %>
+<% end %>
+
+<% if @api_tokens.any? %>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Created</th><th>Last used</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% @api_tokens.each do |token| %>
+        <tr>
+          <td><%= token.name %></td>
+          <td><%= local_time_tag(token.created_at) %></td>
+          <td><%= token.last_used_at ? local_time_tag(token.last_used_at) : "Never" %></td>
+          <td><%= button_to "Revoke", api_token_path(token), method: :delete, data: { confirm: "Revoke #{token.name}? Anything using it stops working." } %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

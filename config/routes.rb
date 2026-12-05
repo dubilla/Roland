@@ -27,6 +27,13 @@ Rails.application.routes.draw do
     resource :draw, only: [:new, :create]
   end
   resources :matchups, only: [:edit, :update]
+  resources :api_tokens, only: [:index, :create, :destroy]
+
+  namespace :api do
+    resources :tournaments, only: [:index, :show, :create, :update] do
+      resource :draw, only: [:create, :destroy]
+    end
+  end
 
   # Example resource route with options:
   #   resources :products do

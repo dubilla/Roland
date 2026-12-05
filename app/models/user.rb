@@ -7,4 +7,5 @@ class User < ApplicationRecord
   has_many :group_membership
   has_many :groups, through: :group_memberships
   has_many :entries
+  has_many :api_tokens, dependent: :destroy
 end

@@ -1,0 +1,105 @@
+#!/usr/bin/env ruby
+# Talks to Roland's admin API. Run `bin/roland help` for commands.
+
+require "json"
+require "net/http"
+require "uri"
+
+USAGE = <<~TEXT
+  Usage: bin/roland COMMAND [ARGS]
+
+    tournaments                         List tournaments
+    tournament ID                       Show a tournament and its bracket
+    create-tournament NAME STARTS_AT    Create a tournament (STARTS_AT in ET, e.g. "2027-01-16 19:00")
+    update-tournament ID FIELD=VALUE... Change name, starts_at or locked
+    draw ID [FILE]                      Paste in a draw from FILE or stdin, one entrant per line
+    delete-draw ID                      Delete a draw (only before anyone has an entry)
+
+  Settings:
+    ROLAND_URL    defaults to https://roland-pool.fly.dev
+    ROLAND_TOKEN  or the file ~/.config/roland/token (create one at /api_tokens)
+TEXT
+
+class Roland
+  def initialize
+    @base = URI(ENV.fetch("ROLAND_URL", "https://roland-pool.fly.dev"))
+    @token = ENV["ROLAND_TOKEN"]&.strip.then { |t| t unless t.to_s.empty? } || read_token_file
+  end
+
+  def run(command, args)
+    case command
+    when "tournaments" then request(:get, "/api/tournaments")
+    when "tournament" then request(:get, "/api/tournaments/#{id!(args)}")
+    when "create-tournament"
+      name, starts_at = args
+      abort USAGE unless name && starts_at
+      request(:post, "/api/tournaments", tournament: { name: name, starts_at: starts_at })
+    when "update-tournament"
+      id = id!(args)
+      pairs = args.drop(1)
+      abort USAGE if pairs.empty? || pairs.any? { |pair| !pair.include?("=") }
+      fields = pairs.to_h { |pair| pair.split("=", 2) }
+      unknown = fields.keys - %w[name starts_at locked]
+      abort "Unknown field #{unknown.join(", ")}. Use name, starts_at or locked." if unknown.any?
+      request(:patch, "/api/tournaments/#{id}", tournament: fields)
+    when "draw"
+      id = id!(args)
+      entrants = begin
+        args[1] ? File.read(args[1]) : $stdin.read
+      rescue SystemCallError => e
+        abort e.message
+      end
+      request(:post, "/api/tournaments/#{id}/draw", entrants: entrants)
+    when "delete-draw" then request(:delete, "/api/tournaments/#{id!(args)}/draw")
+    else
+      puts USAGE
+      exit(command.nil? || command == "help" ? 0 : 1)
+    end
+  end
+
+  private
+
+  def read_token_file
+    path = File.expand_path("~/.config/roland/token")
+    File.read(path).strip if File.exist?(path)
+  end
+
+  def id!(args)
+    args.first&.match?(/\A\d+\z/) ? args.first : abort(USAGE)
+  end
+
+  def request(verb, path, body = nil)
+    abort "No API token. Create one at #{@base}/api_tokens and save it to ~/.config/roland/token." unless @token
+
+    klass = { get: Net::HTTP::Get, post: Net::HTTP::Post, patch: Net::HTTP::Patch, delete: Net::HTTP::Delete }.fetch(verb)
+    req = klass.new(URI.join(@base, path))
+    req["Authorization"] = "Bearer #{@token}"
+    req["Accept"] = "application/json"
+    if body
+      req["Content-Type"] = "application/json"
+      req.body = JSON.generate(body)
+    end
+
+    begin
+      res = Net::HTTP.start(req.uri.host, req.uri.port, use_ssl: req.uri.scheme == "https", read_timeout: 60) { |http| http.request(req) }
+    rescue SystemCallError, SocketError, OpenSSL::SSL::SSLError, Net::OpenTimeout, Net::ReadTimeout => e
+      abort "Couldn't reach #{@base}: #{e.message}"
+    end
+
+    parsed = begin
+      JSON.parse(res.body.to_s)
+    rescue JSON::ParserError
+      res.body
+    end
+    output = parsed.is_a?(String) ? parsed : JSON.pretty_generate(parsed)
+    if res.is_a?(Net::HTTPSuccess)
+      puts output
+    else
+      warn "HTTP #{res.code}"
+      warn output
+      exit 1
+    end
+  end
+end
+
+Roland.new.run(ARGV[0], ARGV.drop(1))
