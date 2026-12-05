@@ -73,10 +73,10 @@ RSpec.feature "Picks", type: :feature do
   end
 
   def i_can_pick_a_game
-    within "section", text: "Slot 7" do
+    within ".round[data-round='Final']" do
       click_link("Edit Pick", match: :first)
     end
-    expect(page).to have_text "Pick for Slot 5"
+    expect(page).to have_text "Pick for Semifinals"
   end
 
   def and_i_only_see_the_possible_opponents
@@ -90,14 +90,41 @@ RSpec.feature "Picks", type: :feature do
 
   def and_see_the_pick_on_the_entry_page
     expect(page).to have_text "My First Entry"
-    within "section", text: "Slot 5" do
+    within ".round[data-round='Final']" do
       expect(page).to have_text "Clemson"
     end
   end
 
   def and_i_see_the_preceding_picks
-    within "section", text: "Slot 1" do
+    within first(".round[data-round='Semifinals'] section") do
       expect(page).to have_text "Clemson"
     end
+  end
+
+  scenario "submitting without choosing a winner shows the form again" do
+    login_as(user, scope: :user)
+    visit edit_pick_path(pick5)
+    click_button "Make Pick"
+    expect(page).to have_text "Choose a winner from this part of the draw."
+    expect(page).to have_select "Winner"
+  end
+
+  scenario "picking an entrant from the other half of the draw is refused" do
+    login_as(user, scope: :user)
+    page.driver.submit :patch, pick_path(pick5), pick: { entrant_id: entrant5.id }
+    expect(page).to have_text "Choose a winner from this part of the draw."
+    expect(pick5.reload.entrant).to be_nil
+  end
+
+  scenario "picking an entrant who already advanced fills every round up to the pick" do
+    advanced = create :matchup, slot: slot_round2_a
+    create :opponent, matchup: advanced, entrant: entrant1
+    login_as(user, scope: :user)
+    visit edit_pick_path(pick7)
+    expect(page).to have_select "Winner", with_options: ["Clemson"]
+    expect(page.all("#pick_entrant_id option", text: "Clemson").size).to eq 1
+    select "Clemson", from: "Winner"
+    click_button "Make Pick"
+    expect([pick1, pick5, pick7].map { |pick| pick.reload.entrant }).to eq [entrant1] * 3
   end
 end

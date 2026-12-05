@@ -3,15 +3,20 @@ class PicksController < ApplicationController
   before_action :require_unlocked!
 
   def edit
-    @entrants = Slot.includes(matchup: :opponents).find(@pick.slot.subtree_ids).map(&:matchup).compact.flat_map(&:entrants)
+    load_entrants
   end
 
   def update
-    if save_picks
+    if root_slot.nil? || !root_slot.path_ids.include?(@pick.slot_id)
+      load_entrants
+      flash.now[:alert] = "Choose a winner from this part of the draw."
+      render "edit", status: :unprocessable_content
+    elsif save_picks
       flash[:notice] = "Pick made"
       redirect_to @pick.entry
     else
-      render "edit"
+      load_entrants
+      render "edit", status: :unprocessable_content
     end
   end
 
@@ -28,6 +33,10 @@ class PicksController < ApplicationController
     if @pick.entry.tournament.locked?
       redirect_to @pick.entry, alert: "Picks are locked."
     end
+  end
+
+  def load_entrants
+    @entrants = Slot.includes(matchup: :entrants).find(@pick.slot.subtree_ids).filter_map(&:matchup).flat_map(&:entrants).uniq
   end
 
   def pick_params
@@ -51,6 +60,8 @@ class PicksController < ApplicationController
   end
 
   def root_slot
-    Slot.joins(:tournament).joins(matchup: :entrants).distinct.where("entrants.id = ?", pick_params[:entrant_id]).order("slots.id").first
+    return @root_slot if defined?(@root_slot)
+
+    @root_slot = Slot.joins(matchup: :entrants).where(entrants: { id: pick_params[:entrant_id] }).max_by(&:depth)
   end
 end

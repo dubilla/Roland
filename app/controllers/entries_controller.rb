@@ -19,10 +19,12 @@ class EntriesController < ApplicationController
   end
 
   def show
-    @entry = Entry.includes(group_tournament: { tournament: { matchups: { opponents: { entrant: :player } } } }, picks: { slot: { matchup: :entrants } } ).find(params[:id])
+    @entry = Entry.includes(group_tournament: { tournament: { slots: { matchup: { opponents: { entrant: :player } } } } }, picks: [{ entrant: :player }, { slot: { matchup: { opponents: :entrant } } }]).find(params[:id])
     unless @entry.user == current_user || @entry.tournament.locked?
-      redirect_to @entry.group_tournament, alert: "You can see other entries once picks lock."
+      return redirect_to @entry.group_tournament, alert: "You can see other entries once picks lock."
     end
+    @bracket = Bracket.new(@entry.tournament)
+    @picks_by_slot_id = @entry.picks.index_by(&:slot_id)
   end
 
   def destroy

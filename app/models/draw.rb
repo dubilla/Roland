@@ -43,7 +43,7 @@ class Draw
     rounds = []
     size = lines.size / 2
     while size >= 1
-      rounds << Array.new(size) { tournament.slots.create!(name: round_name(size * 2)) }
+      rounds << Array.new(size) { tournament.slots.create!(name: Slot.round_name(Math.log2(size).to_i)) }
       size /= 2
     end
     rounds.reverse.each_cons(2) do |parents, children|
@@ -55,15 +55,6 @@ class Draw
   def build_picks_for_existing_entries(slots)
     Entry.joins(:group_tournament).where(group_tournaments: { tournament_id: tournament.id }).each do |entry|
       slots.each { |slot| entry.picks.create!(slot: slot) }
-    end
-  end
-
-  def round_name(players)
-    case players
-    when 2 then "Final"
-    when 4 then "Semifinals"
-    when 8 then "Quarterfinals"
-    else "Round of #{players}"
     end
   end
 
