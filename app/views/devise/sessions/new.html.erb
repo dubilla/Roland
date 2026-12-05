@@ -1,26 +1,15 @@
-<h2>Log in</h2>
+<% content_for :title, "Sign in" %>
+<% content_for :narrow, true %>
 
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true %>
-  </div>
+<%= render "ui/page_header", title: "Sign in", lede: "Pick your bracket, then watch the results roll in." %>
 
-  <div class="field">
-    <%= f.label :password %><br />
-    <%= f.password_field :password, autocomplete: "off" %>
-  </div>
-
-  <% if devise_mapping.rememberable? -%>
-    <div class="field">
-      <%= f.check_box :remember_me %>
-      <%= f.label :remember_me %>
-    </div>
-  <% end -%>
-
-  <div class="actions">
-    <%= f.submit "Log in" %>
-  </div>
+<%= render "ui/card" do %>
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <%= render "ui/form_field", form: f, attribute: :email, as: :email_field, input: { autofocus: true, autocomplete: "email" } %>
+    <%= render "ui/form_field", form: f, attribute: :password, as: :password_field, input: { autocomplete: "current-password" } %>
+    <% if devise_mapping.rememberable? %>
+      <%= render "ui/form_field", form: f, attribute: :remember_me, as: :check_box, label: "Keep me signed in" %>
+    <% end %>
+    <%= render "devise/shared/links", submit_label: "Sign in" %>
+  <% end %>
 <% end %>
-
-<%= render "devise/shared/links" %>

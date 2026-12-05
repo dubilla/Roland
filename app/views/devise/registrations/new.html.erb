@@ -1,29 +1,14 @@
-<h2>Sign up</h2>
+<% content_for :title, "Create an account" %>
+<% content_for :narrow, true %>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+<%= render "ui/page_header", title: "Create an account", lede: "Join your friends' pools and fill out a bracket before the draw starts." %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true %>
-  </div>
-
-  <div class="field">
-    <%= f.label :password %>
-    <% if @minimum_password_length %>
-    <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %><br />
-    <%= f.password_field :password, autocomplete: "off" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "off" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
+<%= render "ui/card" do %>
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+    <%= render "ui/form_field", form: f, attribute: :email, as: :email_field, input: { autofocus: true, autocomplete: "email" } %>
+    <%= render "ui/form_field", form: f, attribute: :password, as: :password_field,
+          hint: ("At least #{@minimum_password_length} characters." if @minimum_password_length), input: { autocomplete: "new-password" } %>
+    <%= render "ui/form_field", form: f, attribute: :password_confirmation, as: :password_field, input: { autocomplete: "new-password" } %>
+    <%= render "devise/shared/links", submit_label: "Sign up" %>
+  <% end %>
 <% end %>
-
-<%= render "devise/shared/links" %>
