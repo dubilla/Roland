@@ -10,10 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_12_02_000000) do
-
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_000000) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
 
   create_table "entrants", id: :serial, force: :cascade do |t|
     t.integer "player_id"
@@ -50,14 +49,14 @@ ActiveRecord::Schema.define(version: 2026_12_02_000000) do
 
   create_table "groups", id: :serial, force: :cascade do |t|
     t.string "name"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
   create_table "matchups", id: :serial, force: :cascade do |t|
     t.integer "tournament_id"
-    t.datetime "created_at"
-    t.datetime "updated_at"
+    t.datetime "created_at", precision: nil
+    t.datetime "updated_at", precision: nil
     t.integer "slot_id", null: false
     t.integer "external_id"
     t.index ["slot_id"], name: "index_matchups_on_slot_id"
@@ -66,8 +65,8 @@ ActiveRecord::Schema.define(version: 2026_12_02_000000) do
   create_table "opponents", id: :serial, force: :cascade do |t|
     t.integer "matchup_id", null: false
     t.integer "entrant_id", null: false
-    t.datetime "created_at"
-    t.datetime "updated_at"
+    t.datetime "created_at", precision: nil
+    t.datetime "updated_at", precision: nil
     t.boolean "winner"
     t.index ["entrant_id"], name: "index_opponents_on_entrant_id"
     t.index ["matchup_id"], name: "index_opponents_on_matchup_id"
@@ -75,8 +74,8 @@ ActiveRecord::Schema.define(version: 2026_12_02_000000) do
 
   create_table "picks", id: :serial, force: :cascade do |t|
     t.integer "entry_id"
-    t.datetime "created_at"
-    t.datetime "updated_at"
+    t.datetime "created_at", precision: nil
+    t.datetime "updated_at", precision: nil
     t.integer "slot_id"
     t.integer "entrant_id"
     t.boolean "winner"
@@ -88,14 +87,14 @@ ActiveRecord::Schema.define(version: 2026_12_02_000000) do
     t.string "first_name"
     t.string "last_name"
     t.integer "external_id", null: false
-    t.datetime "created_at"
-    t.datetime "updated_at"
+    t.datetime "created_at", precision: nil
+    t.datetime "updated_at", precision: nil
   end
 
   create_table "slots", id: :serial, force: :cascade do |t|
     t.integer "tournament_id"
-    t.datetime "created_at"
-    t.datetime "updated_at"
+    t.datetime "created_at", precision: nil
+    t.datetime "updated_at", precision: nil
     t.string "name"
     t.string "ancestry"
     t.index ["ancestry"], name: "index_slots_on_ancestry"
@@ -103,9 +102,9 @@ ActiveRecord::Schema.define(version: 2026_12_02_000000) do
 
   create_table "tournaments", id: :serial, force: :cascade do |t|
     t.string "name"
-    t.datetime "starts_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "starts_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.boolean "locked"
   end
 
@@ -113,15 +112,15 @@ ActiveRecord::Schema.define(version: 2026_12_02_000000) do
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
     t.string "reset_password_token"
-    t.datetime "reset_password_sent_at"
-    t.datetime "remember_created_at"
+    t.datetime "reset_password_sent_at", precision: nil
+    t.datetime "remember_created_at", precision: nil
     t.integer "sign_in_count", default: 0, null: false
-    t.datetime "current_sign_in_at"
-    t.datetime "last_sign_in_at"
+    t.datetime "current_sign_in_at", precision: nil
+    t.datetime "last_sign_in_at", precision: nil
     t.inet "current_sign_in_ip"
     t.inet "last_sign_in_ip"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.boolean "admin"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
