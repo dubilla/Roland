@@ -1,9 +1,9 @@
 module ApplicationHelper
   def pick_lock_status(tournament)
     if tournament.locked?
-      content_tag :p, "Picks locked", class: "pick-lock"
+      render "ui/badge", label: "Picks locked", tone: "neutral"
     else
-      content_tag :p, safe_join(["Picks lock ", local_time_tag(tournament.starts_at)]), class: "pick-lock"
+      render "ui/badge", label: safe_join(["Picks lock ", local_time_tag(tournament.starts_at)]), tone: "accent"
     end
   end
 
