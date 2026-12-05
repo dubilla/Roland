@@ -1,8 +1,9 @@
 source 'https://rubygems.org'
-ruby '2.7.8'
+ruby '3.4.13'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.1.5'
+gem 'rails', '~> 7.2.3'
+gem 'bootsnap', require: false
 # Use SCSS for stylesheets
 gem 'sass-rails', '~> 6.0'
 gem 'sprockets-rails'
@@ -25,10 +26,11 @@ gem 'trestle'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
-  gem 'byebug', '~> 11.1'
+  gem 'byebug', '~> 12.0'
   gem 'rspec-rails'
   gem 'pry'
   gem 'pry-nav'
+  gem 'ostruct'
   gem 'guard-rspec', require: false
 end
 
@@ -38,14 +40,11 @@ group :development do
   gem 'listen', '~> 3.0'
 
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
-  gem 'spring', '~> 2.1'
+  gem 'spring'
 end
 
 group :test do
   gem 'capybara', '~> 3.35'
-  gem 'factory_bot', '~> 5.2'
+  gem 'factory_bot', '~> 6.5'
   gem 'capybara-screenshot'
 end
-
-# ActiveSupport passes the quirks_mode option to JSON.generate, which json 3 rejects.
-gem 'json', '~> 2.7'
