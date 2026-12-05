@@ -1,0 +1,43 @@
+<div class="bracket">
+  <% bracket.rounds.each do |round| %>
+    <div class="round" data-round="<%= round.name %>">
+      <h5 class="round-name"><%= round.name %></h5>
+      <div class="round-slots">
+        <% round.slots.each do |slot| %>
+          <section>
+            <ul class="entrants">
+              <% children = bracket.children_of(slot) %>
+              <% if children.empty? %>
+                <% slot.matchup&.opponents&.each do |o| %>
+                  <li class="entrant-name"><%= o.entrant.display_name %></li>
+                <% end %>
+              <% else %>
+                <% children.each do |child| %>
+                  <li class="entrant-name">
+                    <% if (pick = picks_by_slot_id[child.id]) %><%= render "pick", pick: pick %><% end %>
+                  </li>
+                <% end %>
+              <% end %>
+            </ul>
+          </section>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+  <% if bracket.final_slots.any? %>
+    <div class="round" data-round="Champion">
+      <h5 class="round-name">Champion</h5>
+      <div class="round-slots">
+        <% bracket.final_slots.each do |slot| %>
+          <section>
+            <ul class="entrants">
+              <li class="entrant-name">
+                <% if (pick = picks_by_slot_id[slot.id]) %><%= render "pick", pick: pick %><% end %>
+              </li>
+            </ul>
+          </section>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

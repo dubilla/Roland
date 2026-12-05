@@ -25,7 +25,7 @@ RSpec.feature "Pick lock", type: :feature do
 
       click_link "View"
       expect(page).to have_text "Picks lock Sat Jan 16, 7:00 PM ET"
-      expect(page).to have_link "Edit Pick"
+      expect(page).to have_button "Save picks"
     end
   end
 
@@ -39,13 +39,11 @@ RSpec.feature "Pick lock", type: :feature do
 
       click_link "View"
       expect(page).to have_text "Picks locked"
-      expect(page).to have_no_link "Edit Pick"
+      expect(page).to have_no_button "Save picks"
+      expect(page).to have_no_field type: "radio"
 
-      visit edit_pick_path(pick)
+      page.driver.submit :patch, entry_path(entry), picks: { slot.id => alcaraz.id }
       expect(page).to have_current_path entry_path(entry)
-      expect(page).to have_text "Picks are locked."
-
-      page.driver.submit :patch, pick_path(pick), pick: { entrant_id: alcaraz.id }
       expect(page).to have_text "Picks are locked."
       expect(pick.reload.entrant).to eq sinner
 
@@ -73,7 +71,7 @@ RSpec.feature "Pick lock", type: :feature do
     travel_to(Time.zone.parse("2027-01-15 12:00")) do
       tournament.update!(locked: true)
 
-      page.driver.submit :patch, pick_path(pick), pick: { entrant_id: alcaraz.id }
+      page.driver.submit :patch, entry_path(entry), picks: { slot.id => alcaraz.id }
       expect(page).to have_text "Picks are locked."
       expect(pick.reload.entrant).to eq sinner
     end

@@ -23,19 +23,10 @@ RSpec.feature "Brackets of any size", type: :feature do
     expect(page).to have_css ".round-name", text: "Final"
     expect(page).to have_css ".round-name", text: "Champion"
 
-    within ".round[data-round='Final']" do
-      click_link "Edit Pick", match: :first
-    end
-    expect(page).to have_text "Pick for Semifinals"
-    select "(1) Ana", from: "Winner"
-    click_button "Make Pick"
-
-    within ".round[data-round='Champion']" do
-      click_link "Edit Pick"
-    end
-    expect(page).to have_text "Pick for Final"
-    select "(1) Ana", from: "Winner"
-    click_button "Make Pick"
+    within(first(".round[data-round='Semifinals'] section")) { choose "(1) Ana" }
+    click_button "Save picks"
+    within(".round[data-round='Final'] section") { choose "(1) Ana" }
+    click_button "Save picks"
 
     within ".round[data-round='Champion']" do
       expect(page).to have_text "(1) Ana"
@@ -53,6 +44,7 @@ RSpec.feature "Brackets of any size", type: :feature do
       "Round of 128", "Round of 64", "Round of 32", "Round of 16", "Quarterfinals", "Semifinals", "Final", "Champion"
     ]
     expect(page).to have_css ".round[data-round='Round of 128'] section", count: 64
-    expect(page).to have_link "Edit Pick", count: 127
+    expect(page).to have_css "input[type=radio]", count: 254
+    expect(page).to have_text "0 of 127 picks made"
   end
 end

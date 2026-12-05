@@ -83,7 +83,7 @@ RSpec.feature "Entries", type: :feature do
 
     def i_see_my_bracket
       expect(page).to have_text "My Bracket Entry"
-      expect(page).to have_text "Edit Pick", count: 2
+      expect(page).to have_button "Save picks"
     end
   end
 

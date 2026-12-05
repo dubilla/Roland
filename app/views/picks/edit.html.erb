@@ -1,7 +1,0 @@
-<h2>Pick for <%= @pick.slot.round_name %></h2>
-
-<%= form_for @pick do |f| %>
-  <%= f.label :entrant_id, "Winner" %>
-  <%= f.collection_select :entrant_id, @entrants, :id, :display_name, prompt: "Select Winner" %>
-  <%= f.submit "Make Pick" %>
-<% end %>

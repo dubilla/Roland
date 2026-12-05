@@ -1,5 +1,6 @@
 class EntriesController < ApplicationController
   before_action :load_unlocked_group_tournament!, only: [:new, :create]
+  before_action :load_own_unlocked_entry!, only: [:update]
 
   def new
     @entry = Entry.new
@@ -25,6 +26,13 @@ class EntriesController < ApplicationController
     end
     @bracket = Bracket.new(@entry.tournament)
     @picks_by_slot_id = @entry.picks.index_by(&:slot_id)
+    @winners_by_slot_id = @picks_by_slot_id.transform_values(&:entrant)
+  end
+
+  def update
+    picks = params[:picks]
+    @entry.assign_picks(picks.respond_to?(:to_unsafe_h) ? picks.to_unsafe_h : {})
+    redirect_to @entry, notice: "Picks saved"
   end
 
   def destroy
@@ -46,6 +54,15 @@ class EntriesController < ApplicationController
     @group_tournament = GroupTournament.find(params[:group_tournament_id])
     if @group_tournament.tournament.locked?
       redirect_to @group_tournament, alert: "Picks are locked, so new entries can't be created."
+    end
+  end
+
+  def load_own_unlocked_entry!
+    @entry = Entry.find(params[:id])
+    if @entry.user != current_user
+      redirect_to @entry.group_tournament, alert: "You can only change your own picks."
+    elsif @entry.tournament.locked?
+      redirect_to @entry, alert: "Picks are locked."
     end
   end
 
