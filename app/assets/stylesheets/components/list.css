@@ -101,3 +101,12 @@ a.list-item-title::after {
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
+
+.table .table-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table-actions > * + * {
+  margin-left: var(--space-2);
+}

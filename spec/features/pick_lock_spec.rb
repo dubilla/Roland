@@ -23,7 +23,7 @@ RSpec.feature "Pick lock", type: :feature do
       expect(page).to have_text "Picks lock Sat Jan 16, 7:00 PM ET"
       expect(page).to have_button "Delete"
 
-      click_link "View"
+      click_link "Edit"
       expect(page).to have_text "Picks lock Sat Jan 16, 7:00 PM ET"
       expect(page).to have_button "Save picks"
     end
@@ -56,7 +56,7 @@ RSpec.feature "Pick lock", type: :feature do
       entry.destroy
 
       visit group_tournament_path(group_tournament)
-      expect(page).to have_no_link "Create an entry"
+      expect(page).to have_no_link "Fill out a bracket"
 
       visit new_group_tournament_entry_path(group_tournament)
       expect(page).to have_text "Picks are locked, so new entries can't be created."

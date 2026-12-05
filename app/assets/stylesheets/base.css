@@ -143,3 +143,17 @@ input[type="submit"]:not([class]):hover,
 button:not([class]):hover {
   background: var(--color-sunken);
 }
+
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}

@@ -41,7 +41,7 @@ RSpec.feature "Group Tournaments", type: :feature do
     def and_i_can_visit_that_group_tournament_page
       click_link "The French Open"
       expect(page).to have_text "The French Open"
-      expect(page).to have_text "Entries"
+      expect(page).to have_text "No brackets yet"
     end
   end
 

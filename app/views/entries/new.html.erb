@@ -1,7 +1,14 @@
-<h2>Create Entry</h2>
+<% content_for :title, "New bracket" %>
+<% content_for :narrow, true %>
 
-<%= form_for @entry, url: { action: "create" } do |f| %>
-  <%= f.label :name %>
-  <%= f.text_field :name %>
-  <%= f.submit %>
+<%= render "ui/page_header", eyebrow: @group_tournament.tournament_name, title: "Name your bracket" %>
+
+<%= render "ui/card" do %>
+  <%= form_with model: @entry, url: group_tournament_entries_path(@group_tournament) do |f| %>
+    <%= render "ui/form_field", form: f, attribute: :name, label: "Bracket name", hint: "Everyone in the pool sees this on the standings.",
+          input: { autofocus: true, placeholder: "Upset special" } %>
+    <%= render "ui/form_actions", links: [link_to("Cancel", group_tournament_path(@group_tournament))] do %>
+      <%= render "ui/button", label: "Start picking", block: true %>
+    <% end %>
+  <% end %>
 <% end %>

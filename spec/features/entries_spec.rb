@@ -28,10 +28,10 @@ RSpec.feature "Entries", type: :feature do
     end
 
     def i_can_create_an_entry
-      click_link 'Create an entry'
-      expect(page).to have_text 'Create Entry'
-      fill_in 'Name', with: 'my entry'
-      click_button 'Create Entry'
+      click_link 'Fill out a bracket', match: :first
+      expect(page).to have_text 'Name your bracket'
+      fill_in 'Bracket name', with: 'my entry'
+      click_button 'Start picking'
     end
 
     def get_redirected_to_the_group_tournament_page
@@ -43,7 +43,7 @@ RSpec.feature "Entries", type: :feature do
     end
 
     def and_i_cannot_create_another_entry
-      expect(page).to have_no_link "Create an entry"
+      expect(page).to have_no_link "Fill out a bracket"
     end
 
     def i_can_delete_my_entry
@@ -78,7 +78,7 @@ RSpec.feature "Entries", type: :feature do
     end
 
     def and_i_click_on_the_link_to_my_entry
-      find("tr", text: entry.name).click_link("View")
+      find("tr", text: entry.name).click_link(class: "btn")
     end
 
     def i_see_my_bracket
@@ -146,7 +146,7 @@ RSpec.feature "Entries", type: :feature do
   end
 
   def and_i_click_on_the_link_to_my_entry
-    find("tr", text: entry.name).click_link("View")
+    find("tr", text: entry.name).click_link(class: "btn")
   end
 
   def as_a_user_i_login user

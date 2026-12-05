@@ -1,9 +1,14 @@
-<h2>Tournaments</h2>
+<% content_for :title, "Tournaments" %>
 
-<ul>
-  <% @tournaments.each do |t| %>
-  <li>
-    <%= link_to t.name,  tournament_path(t) %>
-  </li>
+<%= render "ui/page_header", title: "Tournaments" %>
+
+<% if @tournaments.any? %>
+  <%= render "ui/list" do %>
+    <% @tournaments.each do |t| %>
+      <%= render "ui/list_item", title: t.name, href: tournament_path(t),
+            meta: (t.locked? ? "Picks locked" : safe_join(["Picks lock ", local_time_tag(t.starts_at)])) %>
+    <% end %>
   <% end %>
-</ul>
+<% else %>
+  <%= render "ui/empty_state", title: "No tournaments yet" %>
+<% end %>

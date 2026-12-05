@@ -18,10 +18,14 @@
 <% end %>
 
 <%= render "ui/card", title: "Members", subtitle: pluralize(@group.users.size, "member") do %>
-  <%= render "ui/list" do %>
-    <% @group.users.each do |user| %>
-      <%= render "ui/list_item", title: user.email, meta: ("You" if user == current_user) %>
+  <% if @group.users.any? %>
+    <%= render "ui/list" do %>
+      <% @group.users.each do |user| %>
+        <%= render "ui/list_item", title: user.email, meta: ("You" if user == current_user) %>
+      <% end %>
     <% end %>
+  <% else %>
+    <p class="text-muted">Nobody has joined yet.</p>
   <% end %>
 <% end %>
 
