@@ -2,10 +2,8 @@ source 'https://rubygems.org'
 ruby '3.4.13'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2.3'
+gem 'rails', '~> 8.1.0'
 gem 'bootsnap', require: false
-# Use SCSS for stylesheets
-gem 'sass-rails', '~> 6.0'
 gem 'sprockets-rails'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.0'
