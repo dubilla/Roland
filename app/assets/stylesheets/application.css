@@ -1,26 +1,9 @@
 /*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS and SCSS file within this directory, lib/assets/stylesheets, vendor/assets/stylesheets,
- * or any plugin's vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any styles
- * defined in the other CSS/SCSS files in this directory. It is generally better to create a new
- * file per style scope.
- *
- *= require_tree .
+ *= require tokens
+ *= require base
+ *= require_tree ./components
  *= require_self
  */
-
-p {
-  display: block;
-  -webkit-margin-before: 0;
-  -webkit-margin-after: 0;
-  -webkit-margin-start: 0;
-  -webkit-margin-end: 0;
-}
 
 ul, menu, dir {
     display: block;
@@ -49,7 +32,7 @@ ul, menu, dir {
 }
 
 .round-name {
-  background: white;
+  background: var(--color-bg);
   margin: 0;
   padding: 0.5em 0;
   position: sticky;
@@ -65,7 +48,9 @@ ul, menu, dir {
 }
 
 .bracket section {
-  border: 1px solid black;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   box-sizing: border-box;
   margin: 8px 0;
   min-height: 70px;
@@ -90,12 +75,12 @@ ul, menu, dir {
 }
 
 .contender:hover {
-  background: #f0f0f0;
+  background: var(--color-sunken);
 }
 
 .contender:has(input:checked) {
-  background: #1d4ed8;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: bold;
 }
 
@@ -117,8 +102,8 @@ ul, menu, dir {
 
 .pick-bar {
   align-items: center;
-  background: white;
-  border-top: 1px solid #ccc;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
   bottom: 0;
   display: flex;
   gap: 1em;
@@ -130,8 +115,4 @@ ul, menu, dir {
 .pick-bar input[type="submit"] {
   font-size: 1rem;
   padding: 0.5em 1.25em;
-}
-
-input[type="submit"], button {
-  cursor: pointer;
 }

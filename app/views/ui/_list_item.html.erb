@@ -1,0 +1,12 @@
+<%# locals: (title:, href: nil, meta: nil, actions: nil) -%>
+<li class="list-item">
+  <div class="list-item-body">
+    <% if href %>
+      <%= link_to title, href, class: "list-item-title" %>
+    <% else %>
+      <span class="list-item-title"><%= title %></span>
+    <% end %>
+    <% if meta %><span class="list-item-meta"><%= meta %></span><% end %>
+  </div>
+  <% if actions %><div class="list-item-actions"><%= actions %></div><% end %>
+</li>

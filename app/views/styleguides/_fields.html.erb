@@ -1,0 +1,17 @@
+<%# locals: (accent:) -%>
+<% group = Group.new(name: "") %>
+<% group.errors.add(:name, :blank) %>
+<%= fields model: Group.new, namespace: "sg_#{accent}_ok" do |f| %>
+  <%= render "ui/form_field", form: f, attribute: :name, label: "Group name", hint: "Friends see this when they join.", input: { placeholder: "Sunday hitters" } %>
+<% end %>
+<%= fields model: group, namespace: "sg_#{accent}_err" do |f| %>
+  <%= render "ui/form_field", form: f, attribute: :name, label: "Group name" %>
+<% end %>
+<%= fields model: User.new, namespace: "sg_#{accent}_user" do |f| %>
+  <%= render "ui/form_field", form: f, attribute: :email, as: :email_field %>
+  <%= render "ui/form_field", form: f, attribute: :password, as: :password_field %>
+  <%= render "ui/form_field", form: f, attribute: :remember_me, as: :check_box, label: "Keep me signed in" %>
+<% end %>
+<%= fields model: Group.new, namespace: "sg_#{accent}_select" do |f| %>
+  <%= render "ui/form_field", form: f, attribute: :name, as: :select, label: "Sport", choices: ["Tennis", "Volleyball", "Basketball"] %>
+<% end %>

@@ -1,0 +1,16 @@
+<%# locals: (accent:) -%>
+<%= render layout: "ui/list" do %>
+  <%= render "ui/list_item", title: "Sunday hitters", href: "#lists", meta: "6 members" %>
+  <%= render "ui/list_item", title: "Office pool", href: "#lists", meta: "14 members",
+        actions: render("ui/badge", label: "Admin", tone: "accent") %>
+  <%= render "ui/list_item", title: "My laptop", meta: "Last used Dec 4",
+        actions: render("ui/button", label: "Revoke", variant: "danger", size: "sm", type: "button") %>
+<% end %>
+<%= render layout: "ui/table", locals: { label: "Leaderboard" } do %>
+  <thead><tr><th>Entry</th><th class="num">Points</th><th class="num">Max</th></tr></thead>
+  <tbody>
+    <tr><td>Dan</td><td class="num">42</td><td class="num">180</td></tr>
+    <tr><td>Sam</td><td class="num">38</td><td class="num">164</td></tr>
+    <tr><td>Alex</td><td class="num">31</td><td class="num">172</td></tr>
+  </tbody>
+<% end %>

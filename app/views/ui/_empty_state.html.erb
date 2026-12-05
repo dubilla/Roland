@@ -1,0 +1,6 @@
+<%# locals: (title:, body: nil, action: nil) -%>
+<div class="empty-state">
+  <h3 class="empty-state-title"><%= title %></h3>
+  <% if body %><p class="empty-state-body"><%= body %></p><% end %>
+  <% if action %><div class="empty-state-action"><%= action %></div><% end %>
+</div>

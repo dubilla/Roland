@@ -1,0 +1,27 @@
+<%# locals: (form:, attribute:, as: :text_field, label: nil, hint: nil, choices: [], input: {}) -%>
+<% label_text = label || (form.object ? form.object.class.human_attribute_name(attribute) : attribute.to_s.humanize) %>
+<% messages = form.object.respond_to?(:errors) ? form.object.errors.messages_for(attribute) : [] %>
+<% field_id = form.field_id(attribute) %>
+<% hint_id = "#{field_id}_hint" if hint %>
+<% error_id = "#{field_id}_error" if messages.any? %>
+<% html = input.merge(
+     class: class_names("form-field-input" => as != :check_box, input[:class] => input[:class].present?),
+     aria: { describedby: [hint_id, error_id].compact.join(" ").presence, invalid: (true if messages.any?) }.merge(input.fetch(:aria, {}))
+   ) %>
+<div class="<%= class_names("form-field", "form-field-invalid" => messages.any?) %>">
+  <% if as == :check_box %>
+    <label class="form-field-check">
+      <%= form.check_box attribute, html.merge(class: input[:class]) %>
+      <span><%= label_text %></span>
+    </label>
+  <% else %>
+    <%= form.label attribute, label_text, class: "form-field-label" %>
+    <% if as == :select %>
+      <%= form.select attribute, choices, {}, html %>
+    <% else %>
+      <%= form.public_send as, attribute, html %>
+    <% end %>
+  <% end %>
+  <% if hint %><p class="form-field-hint" id="<%= hint_id %>"><%= hint %></p><% end %>
+  <% if messages.any? %><p class="form-field-error" id="<%= error_id %>"><%= label_text %> <%= messages.first %></p><% end %>
+</div>

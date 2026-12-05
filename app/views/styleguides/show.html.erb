@@ -1,0 +1,29 @@
+<% content_for :title, "Styleguide" %>
+<% content_for :wide, true %>
+
+<%= render "ui/page_header", title: "Styleguide", eyebrow: "Design system",
+      lede: "Every token and component, shown with each accent. Swapping the accent is the only change between columns." %>
+
+<% sections = {
+     "Tokens" => "tokens", "Type" => "type", "Space, radius and shadow" => "shape",
+     "Buttons" => "buttons", "Form fields" => "fields", "Cards" => "cards", "Flash messages" => "flashes",
+     "Lists and tables" => "lists", "Header and nav" => "header", "Empty states" => "empty_states", "Badges" => "badges"
+   } %>
+
+<% sections.each do |heading, partial| %>
+  <section class="sg-section" id="<%= partial %>">
+    <h2><%= heading %></h2>
+    <div class="sg-pair">
+      <% @accents.each do |key, name| %>
+        <div class="sg-panel" data-accent="<%= key %>">
+          <p class="sg-panel-label"><%= name %></p>
+          <% if partial == "tokens" %>
+            <%= render "styleguides/tokens", accent: key, groups: @token_groups %>
+          <% else %>
+            <%= render "styleguides/#{partial}", accent: key %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>

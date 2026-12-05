@@ -1,3 +1,4 @@
+<% content_for :wide, true %>
 <% editable = @entry.user == current_user && !@entry.tournament.locked? %>
 <h2><%= @entry.name %> Entry</h2>
 <%= pick_lock_status(@entry.tournament) %>
