@@ -71,16 +71,65 @@ ul, menu, dir {
   min-height: 70px;
 }
 
-.edit-pick {
-  float: right;
-}
-
 .entrants {
   padding: 0.5em;
 }
 
 .entrant-name {
   padding: 0.25em;
+}
+
+.contender {
+  align-items: center;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  gap: 0.5em;
+  min-height: 2.25em;
+  padding: 0 0.5em;
+}
+
+.contender:hover {
+  background: #f0f0f0;
+}
+
+.contender:has(input:checked) {
+  background: #1d4ed8;
+  color: white;
+  font-weight: bold;
+}
+
+.contender:has(input:disabled) {
+  cursor: default;
+}
+
+.contender:has(input:disabled):hover {
+  background: none;
+}
+
+.contender input {
+  margin: 0;
+}
+
+.contender input:disabled {
+  visibility: hidden;
+}
+
+.pick-bar {
+  align-items: center;
+  background: white;
+  border-top: 1px solid #ccc;
+  bottom: 0;
+  display: flex;
+  gap: 1em;
+  justify-content: space-between;
+  padding: 0.75em 0;
+  position: sticky;
+}
+
+.pick-bar input[type="submit"] {
+  font-size: 1rem;
+  padding: 0.5em 1.25em;
 }
 
 input[type="submit"], button {

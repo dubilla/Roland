@@ -9,6 +9,10 @@ class Bracket
     @rounds ||= levels.reverse.map { |slots| Round.new(Slot.round_name(slots.first.depth), slots) }
   end
 
+  def slots_bottom_up
+    rounds.flat_map(&:slots)
+  end
+
   def final_slots
     levels.first || []
   end
@@ -17,7 +21,24 @@ class Bracket
     children_by_parent_id.fetch(slot.id, [])
   end
 
+  def position_of(slot)
+    slot.parent_id ? children_of_parent(slot).index(slot) : nil
+  end
+
+  def contenders(slot, winners_by_slot_id)
+    children = children_of(slot)
+    if children.empty?
+      slot.matchup ? slot.matchup.opponents.map(&:entrant) : []
+    else
+      children.map { |child| winners_by_slot_id[child.id] }
+    end
+  end
+
   private
+
+  def children_of_parent(slot)
+    children_by_parent_id.fetch(slot.parent_id, [])
+  end
 
   def levels
     @levels ||= begin

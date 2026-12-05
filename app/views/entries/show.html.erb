@@ -4,46 +4,16 @@
 <h3>Score: <%= @entry.score.points %></h3>
 
 <h4>Bracket</h4>
-<div class="bracket">
-  <% @bracket.rounds.each do |round| %>
-    <div class="round" data-round="<%= round.name %>">
-      <h5 class="round-name"><%= round.name %></h5>
-      <div class="round-slots">
-        <% round.slots.each do |slot| %>
-          <section>
-            <ul class="entrants">
-              <% children = @bracket.children_of(slot) %>
-              <% if children.empty? %>
-                <% slot.matchup&.opponents&.each do |o| %>
-                  <li class="entrant-name"><%= o.entrant.display_name %></li>
-                <% end %>
-              <% else %>
-                <% children.each do |child| %>
-                  <li class="entrant-name">
-                    <%= render "pick_with_link", pick: @picks_by_slot_id[child.id], editable: editable %>
-                  </li>
-                <% end %>
-              <% end %>
-            </ul>
-          </section>
-        <% end %>
-      </div>
+<% if editable %>
+  <%= form_with url: entry_path(@entry), method: :patch, class: "bracket-picks", autocomplete: "off", data: { bracket_picks: true } do %>
+    <%= render "bracket_form", bracket: @bracket, winners: @winners_by_slot_id %>
+    <div class="pick-bar">
+      <span class="pick-count" aria-live="polite" data-pick-count data-total="<%= @bracket.slots_bottom_up.size %>">
+        <%= @winners_by_slot_id.values.compact.size %> of <%= @bracket.slots_bottom_up.size %> picks made
+      </span>
+      <%= submit_tag "Save picks", name: nil, data: { disable_with: "Saving…" } %>
     </div>
   <% end %>
-  <% if @bracket.final_slots.any? %>
-    <div class="round" data-round="Champion">
-      <h5 class="round-name">Champion</h5>
-      <div class="round-slots">
-        <% @bracket.final_slots.each do |slot| %>
-          <section>
-            <ul class="entrants">
-              <li class="entrant-name">
-                <%= render "pick_with_link", pick: @picks_by_slot_id[slot.id], editable: editable %>
-              </li>
-            </ul>
-          </section>
-        <% end %>
-      </div>
-    </div>
-  <% end %>
-</div>
+<% else %>
+  <%= render "bracket", bracket: @bracket, picks_by_slot_id: @picks_by_slot_id %>
+<% end %>

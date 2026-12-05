@@ -32,7 +32,7 @@ RSpec.feature "Entry ownership", type: :feature do
     visit group_tournament_path(group_tournament)
     find("tr", text: "Rival Bracket").click_link("View")
     expect(page).to have_text "Rival Bracket Entry"
-    expect(page).to have_no_link "Edit Pick"
+    expect(page).to have_no_button "Save picks"
   end
 
   scenario "i cannot delete someone else's entry" do
@@ -48,11 +48,8 @@ RSpec.feature "Entry ownership", type: :feature do
   end
 
   scenario "i cannot change someone else's picks" do
-    visit edit_pick_path(rival_pick)
+    page.driver.submit :patch, entry_path(rival_entry), picks: { slot.id => federer.id }
     expect(page).to have_current_path group_tournament_path(group_tournament)
-    expect(page).to have_text "You can only change your own picks."
-
-    page.driver.submit :patch, pick_path(rival_pick), pick: { entrant_id: federer.id }
     expect(page).to have_text "You can only change your own picks."
     expect(rival_pick.reload.entrant).to eq nadal
   end
