@@ -1,0 +1,22 @@
+.flash {
+  align-items: flex-start;
+  border: var(--border-width) solid;
+  border-radius: var(--radius-md);
+  display: flex;
+  font-weight: var(--weight-medium);
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.flash-notice {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--court-900);
+}
+
+.flash-alert {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}

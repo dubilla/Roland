@@ -1,0 +1,22 @@
+.shell-main {
+  margin: 0 auto;
+  max-width: var(--content-width);
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+@media (min-width: 40rem) {
+  .shell-main {
+    padding: var(--space-6) var(--space-5) var(--space-8);
+  }
+}
+
+.shell-flashes {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.shell-wide .shell-main,
+.shell-wide .site-header-inner {
+  max-width: var(--wide-width);
+}

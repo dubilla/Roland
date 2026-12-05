@@ -1,0 +1,22 @@
+<%# locals: (accent:, groups:) -%>
+<% groups.each do |label, tokens| %>
+  <h3 class="form-field-label"><%= label %></h3>
+  <% if StyleguidesController::COLOR_GROUPS.include?(label) %>
+    <div class="sg-swatches">
+      <% tokens.each do |name, value| %>
+        <div class="sg-swatch">
+          <div class="sg-swatch-chip" style="background: var(<%= name %>)"></div>
+          <code><%= name %></code>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render layout: "ui/table", locals: { label: "#{label} tokens" } do %>
+      <tbody>
+        <% tokens.each do |name, value| %>
+          <tr><td class="sg-token-name"><code><%= name %></code></td><td><code><%= value %></code></td></tr>
+        <% end %>
+      </tbody>
+    <% end %>
+  <% end %>
+<% end %>

@@ -1,0 +1,9 @@
+<%# locals: (label:, href: nil, method: nil, variant: "primary", size: nil, block: false, disabled: false, type: "submit", params: {}, data: {}, form: {}) -%>
+<% classes = class_names("btn", "btn-#{variant}", "btn-#{size}" => size, "btn-block" => block) %>
+<% if href && method %>
+  <%= button_to label, href, method: method, class: classes, params: params, data: data, form: form, disabled: disabled %>
+<% elsif href %>
+  <%= link_to label, (disabled ? nil : href), class: classes, data: data, aria: { disabled: (true if disabled) } %>
+<% else %>
+  <%= button_tag label, type: type, class: classes, data: data, disabled: disabled %>
+<% end %>

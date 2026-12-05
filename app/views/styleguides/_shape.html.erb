@@ -1,0 +1,17 @@
+<%# locals: (accent:) -%>
+<h3 class="form-field-label">Space</h3>
+<% (1..8).each do |step| %>
+  <div class="sg-space"><code>--space-<%= step %></code><span class="sg-space-bar" style="width: var(--space-<%= step %>)"></span></div>
+<% end %>
+<h3 class="form-field-label">Radius</h3>
+<div class="sg-row">
+  <% %w[sm md lg pill].each do |size| %>
+    <div class="sg-box" style="border-radius: var(--radius-<%= size %>)"><code>--radius-<%= size %></code></div>
+  <% end %>
+</div>
+<h3 class="form-field-label">Shadow</h3>
+<div class="sg-row">
+  <% %w[sm md lg].each do |size| %>
+    <div class="sg-box" style="border-radius: var(--radius-md); box-shadow: var(--shadow-<%= size %>)"><code>--shadow-<%= size %></code></div>
+  <% end %>
+</div>

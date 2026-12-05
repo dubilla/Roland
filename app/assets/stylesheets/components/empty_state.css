@@ -1,0 +1,23 @@
+.empty-state {
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  margin: 0 0 var(--space-5);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.empty-state-title {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-2);
+}
+
+.empty-state-body {
+  color: var(--color-text-muted);
+  margin: 0 auto var(--space-4);
+  max-width: 32rem;
+}
+
+.empty-state > :last-child {
+  margin-bottom: 0;
+}

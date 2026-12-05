@@ -27,6 +27,7 @@ Rails.application.routes.draw do
   end
   resources :matchups, only: [:edit, :update]
   resources :api_tokens, only: [:index, :create, :destroy]
+  resource :styleguide, only: [:show]
 
   namespace :api do
     resources :tournaments, only: [:index, :show, :create, :update] do

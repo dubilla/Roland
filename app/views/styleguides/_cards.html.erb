@@ -1,0 +1,11 @@
+<%# locals: (accent:) -%>
+<%= render layout: "ui/card", locals: { title: "Men's singles", subtitle: "128 entrants" } do %>
+  <p>Picks lock Sat Jan 16, 7:00 PM ET.</p>
+  <%= render "ui/button", label: "Fill out your bracket", href: "#cards" %>
+<% end %>
+<%= render layout: "ui/card", locals: { title: "Accent card", accent: true } do %>
+  <p>An accent rule on top draws the eye to one card per page.</p>
+<% end %>
+<%= render layout: "ui/card" do %>
+  <p>A card with no title.</p>
+<% end %>

@@ -1,0 +1,112 @@
+.sg-section {
+  margin-bottom: var(--space-7);
+}
+
+.sg-section > h2 {
+  border-bottom: var(--border-width) solid var(--color-border);
+  padding-bottom: var(--space-2);
+}
+
+.sg-pair {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 64rem) {
+  .sg-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sg-panel {
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.sg-panel-label {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  margin: 0 0 var(--space-3);
+  text-transform: uppercase;
+}
+
+.sg-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.sg-swatches {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  margin-bottom: var(--space-4);
+}
+
+.sg-swatch {
+  font-size: var(--text-xs);
+}
+
+.sg-swatch-chip {
+  border: var(--border-width) solid rgb(29 31 28 / 0.12);
+  border-radius: var(--radius-md);
+  height: 3rem;
+  margin-bottom: var(--space-1);
+}
+
+.sg-swatch code {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.sg-type-sample {
+  margin: 0 0 var(--space-2);
+}
+
+.sg-type-sample code {
+  color: var(--color-text-muted);
+  display: inline-block;
+  font-size: var(--text-xs);
+  width: 6rem;
+}
+
+.sg-space {
+  align-items: center;
+  display: flex;
+  font-size: var(--text-xs);
+  gap: var(--space-3);
+  margin-bottom: var(--space-1);
+}
+
+.sg-space-bar {
+  background: var(--accent);
+  border-radius: 2px;
+  height: 0.75rem;
+}
+
+.sg-box {
+  align-items: center;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  display: flex;
+  font-size: var(--text-xs);
+  height: 4.5rem;
+  justify-content: center;
+  width: 6.5rem;
+}
+
+.sg-token-name {
+  white-space: nowrap;
+}
+
+.sg-panel .table td {
+  padding: var(--space-2) var(--space-4);
+}

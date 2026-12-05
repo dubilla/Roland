@@ -1,0 +1,13 @@
+<%# locals: (accent:) -%>
+<div class="sg-row">
+  <%= render "ui/button", label: "Save picks", type: "button" %>
+  <%= render "ui/button", label: "Cancel", variant: "secondary", type: "button" %>
+  <%= render "ui/button", label: "View bracket", variant: "ghost", href: "#buttons" %>
+  <%= render "ui/button", label: "Delete", variant: "danger", type: "button" %>
+</div>
+<div class="sg-row">
+  <%= render "ui/button", label: "Small", size: "sm", type: "button" %>
+  <%= render "ui/button", label: "Small", variant: "secondary", size: "sm", type: "button" %>
+  <%= render "ui/button", label: "Disabled", type: "button", disabled: true %>
+</div>
+<%= render "ui/button", label: "Full width", block: true, type: "button" %>
