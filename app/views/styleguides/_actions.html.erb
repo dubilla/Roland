@@ -1,0 +1,12 @@
+<%# locals: (accent:) -%>
+<p class="sg-panel-label">Form actions</p>
+<%= render "ui/form_actions", links: [link_to("Create an account", "#actions"), link_to("Forgot your password?", "#actions")] do %>
+  <%= render "ui/button", label: "Sign in", block: true, type: "button" %>
+<% end %>
+<p class="sg-panel-label">Action bar</p>
+<%= render "ui/action_bar" do %>
+  <span class="action-bar-status">42 of 127 picks made</span>
+  <%= render "ui/button", label: "Save picks", type: "button" %>
+<% end %>
+<p class="sg-panel-label">Code</p>
+<%= render "ui/code", text: "rln_3f9a1c0d7e2b48a6", label: "Sample token" %>

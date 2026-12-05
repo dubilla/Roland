@@ -110,3 +110,19 @@
 .sg-panel .table td {
   padding: var(--space-2) var(--space-4);
 }
+
+.sg-panel .bracket {
+  --round-width: 10.5rem;
+  margin: 0;
+  max-height: none;
+  padding: 0;
+}
+
+.sg-panel .action-bar {
+  margin: 0 0 var(--space-4);
+  position: static;
+}
+
+.sg-panel .form-actions {
+  margin: 0 0 var(--space-5);
+}
