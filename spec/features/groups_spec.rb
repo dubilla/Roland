@@ -20,7 +20,7 @@ RSpec.feature "Groups", type: :feature do
     end
 
     def and_i_cannot_create_a_group
-      expect(page).to have_no_link "Create a group"
+      expect(page).to have_no_link "Create a pool"
     end
   end
 
@@ -35,15 +35,15 @@ RSpec.feature "Groups", type: :feature do
     end
 
     def i_see_there_are_no_groups
-      expect(page).to have_text 'Groups'
-      expect(page).to have_text 'There are no groups'
+      expect(page).to have_text 'Pools'
+      expect(page).to have_text 'No pools yet'
     end
 
     def i_can_create_a_group
-      click_link 'Create a group'
-      expect(page).to have_text 'Create Group'
-      fill_in 'Name', with: 'Pool'
-      click_button 'Create Group'
+      click_link 'Create a pool', match: :first
+      expect(page).to have_text 'Create a pool'
+      fill_in 'Pool name', with: 'Pool'
+      click_button 'Create pool'
     end
 
     def and_see_the_group_page
@@ -66,14 +66,12 @@ RSpec.feature "Groups", type: :feature do
     end
 
     def i_can_join_a_group
-      click_link "Join Group"
+      click_link "Join this pool"
       expect(page).to have_text "Join Open Group"
-      click_button "Join"
+      click_button "Join pool"
+      within("section.card", text: "Members") { expect(page).to have_text user.email }
     end
 
-    def group_memberships
-      find("div", text: "Members")
-    end
   end
 
   def as_a_user_i_login user

@@ -14,7 +14,7 @@ RSpec.feature "Group Tournaments", type: :feature do
     end
 
     def i_cannot_create_an_upcoming_tournament
-      expect(page).to have_no_button "Add tournament to group"
+      expect(page).to have_no_button "Add to pool"
     end
   end
 
@@ -31,7 +31,7 @@ RSpec.feature "Group Tournaments", type: :feature do
     def i_can_create_an_upcoming_tournament
       within available_tournaments_card do
         expect(page).to have_text "The French Open"
-        click_button 'Add tournament to group'
+        click_button 'Add to pool'
       end
       within tournaments_card do
         expect(page).to have_text "The French Open"
@@ -56,10 +56,10 @@ RSpec.feature "Group Tournaments", type: :feature do
   end
 
   def available_tournaments_card
-    find("div", text: "Available Tournaments")
+    find("section.card", text: "Add a tournament")
   end
 
   def tournaments_card
-    find("div", text: "Tournaments", match: :prefer_exact)
+    find("section.card", text: "Tournaments", match: :first)
   end
 end

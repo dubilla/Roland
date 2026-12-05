@@ -1,24 +1,20 @@
-<h2>Groups</h2>
+<% content_for :title, "Pools" %>
 
-<% if @groups.length > 0 %>
-  <ul>
+<%= render "ui/page_header", title: "Pools", lede: "Each pool is a group of friends picking the same tournaments.",
+      actions: (safe_join([
+        render("ui/button", label: "API tokens", href: api_tokens_path, variant: "ghost"),
+        render("ui/button", label: "Create a pool", href: new_group_path)
+      ]) if current_user.admin?) %>
+
+<% if @groups.any? %>
+  <%= render "ui/list" do %>
     <% @groups.each do |group| %>
-      <li>
-        <%= link_to group.name, group_path(group) %>
-      </li>
+      <%= render "ui/list_item", title: group.name, href: group_path(group),
+            meta: [pluralize(group.users.size, "member"), pluralize(group.group_tournaments.size, "tournament")].join(" · ") %>
     <% end %>
-  </ul>
+  <% end %>
 <% else %>
-  <span>There are no groups</span>
+  <%= render "ui/empty_state", title: "No pools yet",
+        body: (current_user.admin? ? "Create a pool, add a tournament and invite your friends." : "When a friend sets up a pool, it shows up here."),
+        action: (render("ui/button", label: "Create a pool", href: new_group_path) if current_user.admin?) %>
 <% end %>
-
-<% if current_user.admin? %>
-  <p><%= link_to 'Create a group', new_group_path %></p>
-  <p><%= link_to 'API tokens', api_tokens_path %></p>
-<% end %>
-
-<p>
-<% if !user_signed_in? %>
-  <%= link_to('Login', new_user_session_path) %>
-<% end %>
-</p>

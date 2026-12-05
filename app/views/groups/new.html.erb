@@ -1,7 +1,14 @@
-<h2>Create Group</h2>
+<% content_for :title, "Create a pool" %>
+<% content_for :narrow, true %>
 
-<%= form_for @group, url: { action: "create" } do |f| %>
-  <%= f.label :name %>
-  <%= f.text_field :name %>
-  <%= f.submit %>
+<%= render "ui/page_header", title: "Create a pool" %>
+
+<%= render "ui/card" do %>
+  <%= form_with model: @group do |f| %>
+    <%= render "ui/form_field", form: f, attribute: :name, label: "Pool name", hint: "Your friends see this when they join.",
+          input: { autofocus: true, placeholder: "Sunday hitters" } %>
+    <%= render "ui/form_actions", links: [link_to("Cancel", groups_path)] do %>
+      <%= render "ui/button", label: "Create pool", block: true %>
+    <% end %>
+  <% end %>
 <% end %>

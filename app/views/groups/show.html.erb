@@ -1,37 +1,43 @@
-<h2><%= @group.name %></h2>
+<% content_for :title, @group.name %>
+<% member = @group.users.include?(current_user) %>
 
-<% if !@group.group_memberships.map(&:user).include? current_user %>
-  <%= link_to "Join Group", new_group_group_membership_path(@group) %>
+<%= render "ui/page_header", eyebrow: "Pool", title: @group.name,
+      actions: (render("ui/button", label: "Join this pool", href: new_group_group_membership_path(@group)) unless member) %>
+
+<%= render "ui/card", title: "Tournaments" do %>
+  <% if @group.group_tournaments.any? %>
+    <%= render "ui/list" do %>
+      <% @group.group_tournaments.each do |gt| %>
+        <%= render "ui/list_item", title: gt.tournament_name, href: group_tournament_path(gt),
+              meta: (gt.tournament.locked? ? "Picks locked" : safe_join(["Picks lock ", local_time_tag(gt.tournament.starts_at)])) %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <%= render "ui/empty_state", title: "No tournaments yet", body: "Once a tournament is added, you can fill out a bracket for it here." %>
+  <% end %>
 <% end %>
 
-<div>
-  <h3>Tournaments</h3>
-  <ul>
-    <% @group.group_tournaments.each do |gt| %>
-      <li>
-        <%= link_to gt.tournament_name, group_tournament_path(gt)  %>
-      </li>
-    <% end %>
-  </ul>
-</div>
-
-<div>
-  <h3>Members</h3>
-  <ul>
+<%= render "ui/card", title: "Members", subtitle: pluralize(@group.users.size, "member") do %>
+  <%= render "ui/list" do %>
     <% @group.users.each do |user| %>
-      <li>
-        <%= user.email %>
-      </li>
+      <%= render "ui/list_item", title: user.email, meta: ("You" if user == current_user) %>
     <% end %>
-  </ul>
-</div>
+  <% end %>
+<% end %>
 
 <% if current_user.admin? %>
-  <div>
-    <h3>Available Tournaments</h3>
-    <% Tournament.unstarted.each do |tournament| %>
-      <span><%= tournament.name %> - <%= local_time_tag(tournament.starts_at) %></span>
-      <%= button_to "Add tournament to group", group_tournaments_path, params: { group_id: @group.id, tournament_id: tournament.id } %>
+  <% available = Tournament.unstarted.where.not(id: @group.tournament_ids).order(:starts_at) %>
+  <%= render "ui/card", title: "Add a tournament", subtitle: "Only tournaments that haven't started" do %>
+    <% if available.any? %>
+      <%= render "ui/list" do %>
+        <% available.each do |tournament| %>
+          <%= render "ui/list_item", title: tournament.name, meta: safe_join(["Starts ", local_time_tag(tournament.starts_at)]),
+                actions: render("ui/button", label: "Add to pool", href: group_tournaments_path, method: :post,
+                  params: { group_id: @group.id, tournament_id: tournament.id }, variant: "secondary", size: "sm") %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <%= render "ui/empty_state", title: "Nothing to add", body: "Every upcoming tournament is already in this pool." %>
     <% end %>
-  </div>
+  <% end %>
 <% end %>

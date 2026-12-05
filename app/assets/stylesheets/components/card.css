@@ -37,3 +37,14 @@
 .card-accent {
   border-top: var(--rule-width) solid var(--accent);
 }
+
+.card > .list {
+  border: 0;
+  border-radius: 0;
+  border-top: var(--border-width) solid var(--color-border);
+  margin: 0 calc(-1 * var(--space-5)) calc(-1 * var(--space-5));
+}
+
+.card > .card-header + .list {
+  margin-top: 0;
+}

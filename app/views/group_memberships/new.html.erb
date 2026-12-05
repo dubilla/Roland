@@ -1,8 +1,13 @@
-<h2>Join Group</h2>
+<% content_for :title, "Join #{@group.name}" %>
+<% content_for :narrow, true %>
 
-<%= form_for [@group, @group_membership] do |f| %>
-  <p>
-    Join <%= @group_membership.group_name %>
-  </p>
-  <%= f.submit "Join" %>
+<%= render "ui/page_header", eyebrow: "Pool", title: "Join #{@group.name}" %>
+
+<%= render "ui/card" do %>
+  <p>You'll see the pool's tournaments and can fill out a bracket for each one.</p>
+  <%= form_with model: [@group, @group_membership] do %>
+    <%= render "ui/form_actions", links: [link_to("Not now", group_path(@group))] do %>
+      <%= render "ui/button", label: "Join pool", block: true %>
+    <% end %>
+  <% end %>
 <% end %>
