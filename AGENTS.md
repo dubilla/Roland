@@ -73,12 +73,12 @@ Next.js idioms first; where Next is unopinionated, Rails naming. API: HTTP verbs
 
 A tennis bracket pool: users join groups, fill out brackets for tournaments and are scored as admins mark match winners. Rails app with Devise for accounts, Trestle for `/admin` and ancestry for the slot tree.
 
-## Local setup (Ruby 2.7.8, Rails 6.1)
+## Local setup (Ruby 3.4.13, Rails 7.2)
 
-- Ruby 2.7.8 via rbenv, Bundler 2.4.22, Postgres 16 from Homebrew.
+- Ruby 3.4.13 via rbenv, Bundler 2.6.9, Postgres 16 from Homebrew.
 - Point pg at Homebrew's libpq before `bundle install`: `bundle config set --local build.pg --with-pg-config=$(brew --prefix postgresql@16)/bin/pg_config`.
 - `bin/rake db:create db:schema:load`, then `bundle exec rspec`.
-- `bin/rails` and `bin/rake` go through Spring 2.1. Run `bin/spring stop` after changing gems.
+- `bin/rails` and `bin/rake` go through Spring 4. Run `bin/spring stop` after changing gems.
 - In agent sessions PATH sometimes drops after `bundle exec`/Spring (`git`, `curl`, `pkill` "not found"). Use `/usr/bin/...` paths.
 
 ## Tests
