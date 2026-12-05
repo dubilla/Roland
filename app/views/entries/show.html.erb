@@ -1,19 +1,26 @@
 <% content_for :wide, true %>
-<% editable = @entry.user == current_user && !@entry.tournament.locked? %>
-<h2><%= @entry.name %> Entry</h2>
-<%= pick_lock_status(@entry.tournament) %>
-<h3>Score: <%= @entry.score.points %></h3>
+<% content_for :title, @entry.name %>
+<% tournament = @entry.tournament %>
+<% own = @entry.user == current_user %>
+<% editable = own && !tournament.locked? %>
+<% total = @bracket.slots_bottom_up.size %>
 
-<h4>Bracket</h4>
+<%= render "ui/page_header",
+      eyebrow: link_to("#{@entry.group_tournament.group.name} · #{tournament.name}", group_tournament_path(@entry.group_tournament)),
+      title: @entry.name,
+      lede: safe_join([
+        pick_lock_status(tournament),
+        (render("ui/badge", label: pluralize(@entry.score.points, "point"), tone: "highlight") if tournament.locked?),
+        (tag.span("by #{@entry.user.email}", class: "text-muted") unless own)
+      ].compact, " ") %>
+
 <% if editable %>
   <%= form_with url: entry_path(@entry), method: :patch, class: "bracket-picks", autocomplete: "off", data: { bracket_picks: true } do %>
     <%= render "bracket_form", bracket: @bracket, winners: @winners_by_slot_id %>
-    <div class="pick-bar">
-      <span class="pick-count" aria-live="polite" data-pick-count data-total="<%= @bracket.slots_bottom_up.size %>">
-        <%= @winners_by_slot_id.values.compact.size %> of <%= @bracket.slots_bottom_up.size %> picks made
-      </span>
-      <%= submit_tag "Save picks", name: nil, data: { disable_with: "Saving…" } %>
-    </div>
+    <%= render "ui/action_bar" do %>
+      <span class="action-bar-status" aria-live="polite" data-pick-count data-total="<%= total %>"><%= @winners_by_slot_id.values.compact.size %> of <%= total %> picks made</span>
+      <%= render "ui/button", label: "Save picks", data: { disable_with: "Saving…" } %>
+    <% end %>
   <% end %>
 <% else %>
   <%= render "bracket", bracket: @bracket, picks_by_slot_id: @picks_by_slot_id %>

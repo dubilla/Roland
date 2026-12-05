@@ -1,0 +1,27 @@
+.action-bar {
+  align-items: center;
+  background: var(--color-surface);
+  border-top: var(--border-width) solid var(--color-border);
+  bottom: 0;
+  box-shadow: 0 -4px 12px rgb(29 31 28 / 0.06);
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+  margin: 0 calc(-1 * var(--space-4));
+  padding: var(--space-3) var(--space-4) max(var(--space-3), env(safe-area-inset-bottom));
+  position: sticky;
+  z-index: 2;
+}
+
+@media (min-width: 40rem) {
+  .action-bar {
+    margin: 0 calc(-1 * var(--space-5));
+    padding-inline: var(--space-5);
+  }
+}
+
+.action-bar-status {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
