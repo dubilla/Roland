@@ -9,6 +9,6 @@ class Matchup < ApplicationRecord
   delegate :tournament, to: :slot
 
   def winner
-    opponents.where(winner: true).first
+    opponents.detect(&:winner)
   end
 end

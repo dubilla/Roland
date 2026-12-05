@@ -48,7 +48,7 @@ RSpec.feature "Pasting in a draw", type: :feature do
 
     visit group_tournament_entry_path(group_tournament, entry)
     expect(page).to have_text "Quarterfinals"
-    within "section", text: "Final" do
+    within ".round[data-round='Final']" do
       click_link "Edit Pick", match: :first
     end
     expect(page).to have_text "Pick for Semifinals"
@@ -56,7 +56,7 @@ RSpec.feature "Pasting in a draw", type: :feature do
     select "(1) Jannik Sinner", from: "Winner"
     click_button "Make Pick"
 
-    within "section", text: "Final" do
+    within ".round[data-round='Final']" do
       expect(page).to have_text "Jannik Sinner"
     end
     final = tournament.slots.find_by!(name: "Final")

@@ -119,7 +119,7 @@ RSpec.feature "Entries", type: :feature do
     end
 
     def and_i_see_winners
-      within "section", text: "Round 2 - Game 1" do
+      within ".round[data-round='Final']" do
         within ".entrant-name", text: "Rafael Nadal" do
           expect(page).to have_text "W"
         end
@@ -127,7 +127,7 @@ RSpec.feature "Entries", type: :feature do
     end
 
     def and_i_see_losers
-      within "section", text: "Round 2 - Game 1" do
+      within ".round[data-round='Final']" do
         within ".entrant-name", text: "Juan Del Potro" do
           expect(page).to have_text "X"
         end
