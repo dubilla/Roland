@@ -11,7 +11,7 @@ RSpec.feature "Sign in", type: :feature do
 
     fill_in "Email", with: "jason.day@golf.com"
     fill_in "Password", with: "asdfjkl"
-    click_button "Log in"
+    click_button "Sign in"
 
     expect(page).to have_current_path group_path(group)
     expect(page).to have_text "Open Group"

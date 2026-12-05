@@ -8,18 +8,18 @@ RSpec.feature "App shell", type: :feature do
       expect(page).to have_link "Roland"
       expect(page).to have_link "Sign in"
       expect(page).to have_link "Sign up"
-      expect(page).to have_no_link "Your groups"
+      expect(page).to have_no_link "Your pools"
       expect(page).to have_no_button "Sign out"
     end
   end
 
-  scenario "a signed-in user reaches their groups and signs out from the header" do
+  scenario "a signed-in user reaches their pools and signs out from the header" do
     login_as(create(:user), scope: :user)
     visit tournaments_path
 
     within "header.site-header" do
       expect(page).to have_no_link "Admin"
-      click_link "Your groups"
+      click_link "Your pools"
     end
     expect(page).to have_current_path groups_path
 

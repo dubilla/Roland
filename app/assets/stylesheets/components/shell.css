@@ -20,3 +20,7 @@
 .shell-wide .site-header-inner {
   max-width: var(--wide-width);
 }
+
+.shell-narrow .shell-main {
+  max-width: calc(var(--narrow-width) + 2 * var(--space-4));
+}

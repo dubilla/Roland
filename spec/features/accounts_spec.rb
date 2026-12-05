@@ -35,7 +35,7 @@ RSpec.feature "Accounts", type: :feature do
     visit new_user_session_path
     fill_in "Email", with: "forgetful@example.com"
     fill_in "Password", with: "newpassword"
-    click_button "Log in"
+    click_button "Sign in"
     expect(page).to have_text "Signed in successfully."
   end
 end

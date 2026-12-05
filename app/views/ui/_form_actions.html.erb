@@ -1,0 +1,9 @@
+<%# locals: (links: []) -%>
+<div class="form-actions">
+  <%= yield %>
+  <% if links.any? %>
+    <ul class="form-actions-links">
+      <% links.each do |link| %><li><%= link %></li><% end %>
+    </ul>
+  <% end %>
+</div>

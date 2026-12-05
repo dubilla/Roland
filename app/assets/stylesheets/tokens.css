@@ -84,6 +84,7 @@
 
   /* Layout */
   --content-width: 64rem;
+  --narrow-width: 28rem;
   --wide-width: 90rem;
   --tap-target: 2.75rem;
   --header-height: 3.5rem;
