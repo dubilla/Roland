@@ -7,6 +7,13 @@ module ApplicationHelper
     end
   end
 
+  def pick_result(pick)
+    winner = pick&.entrant && pick.slot.matchup&.winner
+    return unless winner
+
+    winner.entrant == pick.entrant ? "won" : "lost"
+  end
+
   def local_time_tag(time)
     time_tag time, time.strftime("%a %b %-d, %-l:%M %p ET"), class: "local-time"
   end

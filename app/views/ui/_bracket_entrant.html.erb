@@ -1,0 +1,9 @@
+<%# locals: (name:, result: nil, picked: false, empty_label: "No pick") -%>
+<li class="<%= class_names("entrant-name", "bracket-entrant", "is-picked" => picked, "is-#{result}" => result, "is-empty" => name.blank?) %>">
+  <span class="bracket-entrant-name"><%= name.presence || empty_label %></span>
+  <% if result == "won" %>
+    <span class="bracket-entrant-result" aria-hidden="true">✓</span><span class="visually-hidden">Won</span>
+  <% elsif result == "lost" %>
+    <span class="bracket-entrant-result" aria-hidden="true">✕</span><span class="visually-hidden">Lost</span>
+  <% end %>
+</li>

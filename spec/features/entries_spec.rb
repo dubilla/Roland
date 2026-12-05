@@ -82,7 +82,7 @@ RSpec.feature "Entries", type: :feature do
     end
 
     def i_see_my_bracket
-      expect(page).to have_text "My Bracket Entry"
+      expect(page).to have_css "h1", text: "My Bracket"
       expect(page).to have_button "Save picks"
     end
   end
@@ -115,13 +115,13 @@ RSpec.feature "Entries", type: :feature do
     end
 
     def i_see_my_bracket
-      expect(page).to have_text "My Bracket Entry"
+      expect(page).to have_css "h1", text: "My Bracket"
     end
 
     def and_i_see_winners
       within ".round[data-round='Final']" do
         within ".entrant-name", text: "Rafael Nadal" do
-          expect(page).to have_text "W"
+          expect(page).to have_text "Won"
         end
       end
     end
@@ -129,15 +129,13 @@ RSpec.feature "Entries", type: :feature do
     def and_i_see_losers
       within ".round[data-round='Final']" do
         within ".entrant-name", text: "Juan Del Potro" do
-          expect(page).to have_text "X"
+          expect(page).to have_text "Lost"
         end
       end
     end
 
     def and_i_see_a_score
-      within "h3" do
-        expect(page).to have_text "Score: 10"
-      end
+      expect(page).to have_css ".badge", text: "10 points"
     end
   end
 

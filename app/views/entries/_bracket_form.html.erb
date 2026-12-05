@@ -1,16 +1,16 @@
 <div class="bracket">
   <% bracket.rounds.each do |round| %>
     <div class="round" data-round="<%= round.name %>">
-      <h5 class="round-name"><%= round.name %></h5>
+      <h2 class="round-name"><%= round.name %></h2>
       <div class="round-slots">
         <% round.slots.each do |slot| %>
-          <section role="radiogroup" aria-label="<%= round.name %> winner" data-slot-id="<%= slot.id %>" data-parent-slot-id="<%= slot.parent_id %>" data-position="<%= bracket.position_of(slot) %>">
+          <section class="bracket-slot" role="radiogroup" aria-label="<%= round.name %> winner" data-slot-id="<%= slot.id %>" data-parent-slot-id="<%= slot.parent_id %>" data-position="<%= bracket.position_of(slot) %>">
             <ul class="entrants">
               <% bracket.contenders(slot, winners).each_with_index do |entrant, position| %>
                 <li>
                   <label class="contender">
                     <%= radio_button_tag "picks[#{slot.id}]", entrant&.id, entrant.present? && winners[slot.id] == entrant,
-                          id: "pick_#{slot.id}_#{position}", disabled: entrant.nil?, data: { position: position } %>
+                          id: "pick_#{slot.id}_#{position}", disabled: entrant.nil?, class: "visually-hidden", data: { position: position } %>
                     <span class="contender-name"><%= entrant&.display_name %></span>
                   </label>
                 </li>
@@ -22,13 +22,13 @@
     </div>
   <% end %>
   <% if bracket.final_slots.any? %>
-    <div class="round" data-round="Champion">
-      <h5 class="round-name">Champion</h5>
+    <div class="round round-champion" data-round="Champion">
+      <h2 class="round-name">Champion</h2>
       <div class="round-slots">
         <% bracket.final_slots.each do |slot| %>
-          <section>
+          <section class="bracket-slot">
             <ul class="entrants">
-              <li class="entrant-name" data-champion-of="<%= slot.id %>"><%= winners[slot.id]&.display_name %></li>
+              <li class="entrant-name bracket-entrant bracket-champion" data-champion-of="<%= slot.id %>"><%= winners[slot.id]&.display_name %></li>
             </ul>
           </section>
         <% end %>

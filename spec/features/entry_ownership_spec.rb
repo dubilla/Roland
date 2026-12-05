@@ -31,7 +31,7 @@ RSpec.feature "Entry ownership", type: :feature do
 
     visit group_tournament_path(group_tournament)
     find("tr", text: "Rival Bracket").click_link("View")
-    expect(page).to have_text "Rival Bracket Entry"
+    expect(page).to have_css "h1", text: "Rival Bracket"
     expect(page).to have_no_button "Save picks"
   end
 
