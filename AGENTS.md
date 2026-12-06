@@ -97,6 +97,8 @@ bin/roland update-tournament 1 starts_at="2027-01-16 19:00" locked=false
 bin/roland draw 1 draw.txt          # or pipe on stdin; same format as the paste form
 bin/roland delete-draw 1            # only before anyone has an entry
 bin/roland result 12 Nebraska       # mark a winner by name or entrant id; "" clears it
+bin/roland entries 1                # brackets in tournament 1 and how many picks each has made
+bin/roland entry 7                  # one bracket's picks, round by round
 ```
 
 The API lives under `/api` (`app/controllers/api/`), takes `Authorization: Bearer <token>`, and is admin-only.

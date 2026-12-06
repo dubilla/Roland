@@ -15,6 +15,8 @@ USAGE = <<~TEXT
     draw ID [FILE]                      Paste in a draw from FILE or stdin, one entrant per line
     delete-draw ID                      Delete a draw (only before anyone has an entry)
     result MATCHUP_ID WINNER            Mark a match's winner by name or entrant id; "" clears it
+    entries [TOURNAMENT_ID]             List brackets and how many picks each has made
+    entry ID                            Show a bracket's picks round by round
 
   Settings:
     ROLAND_URL    defaults to https://roland-pool.fly.dev
@@ -56,6 +58,10 @@ class Roland
       id = id!(args)
       abort USAGE if args.size < 2
       request(:patch, "/api/matchups/#{id}", matchup: { winner: args.drop(1).join(" ") })
+    when "entries"
+      abort USAGE if args.first && !args.first.match?(/\A\d+\z/)
+      request(:get, args.first ? "/api/entries?tournament_id=#{args.first}" : "/api/entries")
+    when "entry" then request(:get, "/api/entries/#{id!(args)}")
     else
       puts USAGE
       exit(command.nil? || command == "help" ? 0 : 1)

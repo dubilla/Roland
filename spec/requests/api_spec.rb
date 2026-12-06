@@ -168,4 +168,28 @@ RSpec.describe "Admin API", type: :request do
       expect(json["errors"]).to eq ["Winner can't be marked until picks lock"]
     end
   end
+
+  it "lists brackets with their pick counts and shows one round by round" do
+    tournament = create :tournament, starts_at: 1.day.from_now
+    Draw.new(tournament: tournament, entrants: four).save
+    group_tournament = create :group_tournament, group: create(:group, name: "Hitters"), tournament: tournament
+    owner = create :user, email: "owner@example.com"
+    entry = create :entry, name: "Chalk", user: owner, group_tournament: group_tournament
+    semis = Bracket.new(tournament.reload).rounds.first.slots
+    ana = tournament.entrants.find_by(name: "Ana")
+    entry.assign_picks(semis.first.id => ana.id)
+    other = create :entry, name: "Elsewhere", user: owner, group_tournament: create(:group_tournament, group: create(:group), tournament: create(:tournament))
+
+    get "/api/entries", params: { tournament_id: tournament.id }, headers: headers
+    expect(response).to have_http_status(:ok)
+    expect(json["entries"]).to eq [{ "id" => entry.id, "name" => "Chalk", "owner" => "owner@example.com", "pool" => "Hitters",
+                                     "tournament_id" => tournament.id, "picks_made" => 1, "picks_total" => 3, "complete" => false }]
+
+    get "/api/entries", headers: headers
+    expect(json["entries"].map { |e| e["id"] }).to eq [entry.id, other.id]
+
+    get "/api/entries/#{entry.id}", headers: headers
+    expect(json["rounds"].map { |round| round["name"] }).to eq ["Semifinals", "Final"]
+    expect(json["rounds"].map { |round| round["picks"].map { |pick| pick["winner"] } }).to eq [["(1) Ana", nil], [nil]]
+  end
 end
