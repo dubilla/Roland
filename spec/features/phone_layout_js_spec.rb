@@ -58,4 +58,19 @@ RSpec.feature "Phone layout", type: :feature, js: true do
   ensure
     page.current_window.resize_to(390, 844)
   end
+
+  scenario "scrolling up from the top of the bracket brings back the header" do
+    big = create :tournament, name: "Roland Garros 2027", starts_at: 1.day.from_now
+    Draw.new(tournament: big, entrants: (1..32).map { |seed| "Player #{seed}" }.join("\n")).save
+    entry = create :entry, user: user, group_tournament: create(:group_tournament, group: group_tournament.group, tournament: big)
+
+    visit entry_path(entry)
+    page.execute_script("window.scrollTo(0, document.querySelector('.bracket').getBoundingClientRect().top + window.scrollY)")
+    expect(page.evaluate_script("window.scrollY")).to be > 0
+
+    page.driver.browser.page.command("Input.dispatchMouseEvent", type: "mouseWheel", x: 150, y: 400, deltaX: 0, deltaY: -2000)
+
+    scrolled = 20.times.map { sleep 0.05; page.evaluate_script("window.scrollY") }.last
+    expect(scrolled).to eq 0
+  end
 end

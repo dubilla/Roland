@@ -51,7 +51,7 @@
   max-height: 85vh;
   max-height: calc(100dvh - 5rem);
   overflow: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior-x: contain;
   padding: 0 var(--space-4) var(--space-4);
   scroll-padding-inline: var(--space-4);
   scroll-snap-type: x proximity;
