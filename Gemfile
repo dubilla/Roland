@@ -45,4 +45,5 @@ group :test do
   gem 'capybara', '~> 3.35'
   gem 'factory_bot', '~> 6.5'
   gem 'capybara-screenshot'
+  gem 'cuprite'
 end
