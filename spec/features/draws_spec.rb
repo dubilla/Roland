@@ -45,8 +45,6 @@ RSpec.feature "Pasting in a draw", type: :feature do
     fill_in "Bracket name", with: "My AO"
     click_button "Start picking"
     entry = Entry.find_by!(name: "My AO")
-
-    visit group_tournament_entry_path(group_tournament, entry)
     expect(page).to have_text "Quarterfinals"
     within(first(".round[data-round='Quarterfinals'] section")) do
       expect(page.all(".contender-name").map(&:text)).to eq ["(1) Jannik Sinner", "Qualifier"]

@@ -20,8 +20,8 @@ RSpec.feature "Entries", type: :feature do
       as_a_user_i_login user
       and_i_visit_a_group_tournament_page
       i_can_create_an_entry
-      get_redirected_to_the_group_tournament_page
-      and_see_my_entry_listed
+      and_land_on_my_bracket_to_start_picking
+      and_see_my_entry_listed_on_the_pool_page
       and_i_cannot_create_another_entry
       i_can_delete_my_entry
       and_i_no_longer_see_it
@@ -34,11 +34,14 @@ RSpec.feature "Entries", type: :feature do
       click_button 'Start picking'
     end
 
-    def get_redirected_to_the_group_tournament_page
-      expect(page).to have_text 'Denver Open'
+    def and_land_on_my_bracket_to_start_picking
+      expect(page).to have_current_path entry_path(Entry.find_by!(name: 'my entry'))
+      expect(page).to have_css 'h1', text: 'my entry'
+      expect(page).to have_button 'Save picks'
     end
 
-    def and_see_my_entry_listed
+    def and_see_my_entry_listed_on_the_pool_page
+      click_link 'Pool · Denver Open'
       expect(page).to have_text 'my entry'
     end
 
