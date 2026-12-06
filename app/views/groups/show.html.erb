@@ -9,7 +9,7 @@
     <%= render "ui/list" do %>
       <% @group.group_tournaments.each do |gt| %>
         <%= render "ui/list_item", title: gt.tournament_name, href: group_tournament_path(gt),
-              meta: (gt.tournament.locked? ? "Picks locked" : safe_join(["Picks lock ", local_time_tag(gt.tournament.starts_at)])) %>
+              meta: pick_lock_meta(gt.tournament) %>
       <% end %>
     <% end %>
   <% else %>

@@ -1,36 +1,26 @@
 <div class="bracket">
   <% bracket.rounds.each do |round| %>
-    <div class="round" data-round="<%= round.name %>">
-      <h2 class="round-name"><%= round.name %></h2>
-      <div class="round-slots">
-        <% round.slots.each do |slot| %>
-          <% advancing = picks_by_slot_id[slot.id]&.entrant %>
-          <% children = bracket.children_of(slot) %>
-          <% rows = children.empty? ? (slot.matchup&.opponents || []).map { |o| [o.entrant, nil] } : children.map { |child| [picks_by_slot_id[child.id]&.entrant, picks_by_slot_id[child.id]] } %>
-          <section class="bracket-slot">
-            <ul class="entrants">
-              <% rows.each do |entrant, pick| %>
-                <%= render "ui/bracket_entrant", name: entrant&.display_name, result: pick_result(pick), picked: entrant.present? && entrant == advancing %>
-              <% end %>
-            </ul>
-          </section>
+    <%= render "ui/bracket_round", name: round.name do %>
+      <% round.slots.each do |slot| %>
+        <% advancing = picks_by_slot_id[slot.id]&.entrant %>
+        <% children = bracket.children_of(slot) %>
+        <% rows = children.empty? ? (slot.matchup&.opponents || []).map { |o| [o.entrant, nil] } : children.map { |child| [picks_by_slot_id[child.id]&.entrant, picks_by_slot_id[child.id]] } %>
+        <%= render "ui/bracket_slot" do %>
+          <% rows.each do |entrant, pick| %>
+            <%= render "ui/bracket_entrant", name: entrant&.display_name, result: pick_result(pick), picked: entrant.present? && entrant == advancing %>
+          <% end %>
         <% end %>
-      </div>
-    </div>
+      <% end %>
+    <% end %>
   <% end %>
   <% if bracket.final_slots.any? %>
-    <div class="round round-champion" data-round="Champion">
-      <h2 class="round-name">Champion</h2>
-      <div class="round-slots">
-        <% bracket.final_slots.each do |slot| %>
-          <% pick = picks_by_slot_id[slot.id] %>
-          <section class="bracket-slot">
-            <ul class="entrants">
-              <%= render "ui/bracket_entrant", name: pick&.entrant&.display_name, result: pick_result(pick), picked: pick&.entrant.present? %>
-            </ul>
-          </section>
+    <%= render "ui/bracket_round", name: "Champion", champion: true do %>
+      <% bracket.final_slots.each do |slot| %>
+        <% pick = picks_by_slot_id[slot.id] %>
+        <%= render "ui/bracket_slot" do %>
+          <%= render "ui/bracket_entrant", name: pick&.entrant&.display_name, result: pick_result(pick), picked: pick&.entrant.present? %>
         <% end %>
-      </div>
-    </div>
+      <% end %>
+    <% end %>
   <% end %>
 </div>

@@ -1,5 +1,7 @@
 <%# locals: (accent:) -%>
 <%= render layout: "ui/list" do %>
+  <%= render "ui/list_item", title: "Men's singles", href: "#lists", meta: pick_lock_meta(Tournament.new(starts_at: 1.week.from_now.change(hour: 19))) %>
+  <%= render "ui/list_item", title: "Practice draw", href: "#lists", meta: pick_lock_meta(Tournament.new(locked: true)) %>
   <%= render "ui/list_item", title: "Sunday hitters", href: "#lists", meta: "6 members" %>
   <%= render "ui/list_item", title: "Office pool", href: "#lists", meta: "14 members",
         actions: render("ui/badge", label: "Admin", tone: "accent") %>
