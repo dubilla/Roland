@@ -1,54 +1,86 @@
 require "rails_helper"
 
 RSpec.feature "Matchups", type: :feature do
-  context "i am an admin" do
-    let(:admin) { create :admin, email: "admin@golf.com" }
-    let(:tournament) { create :tournament, name: "French Open" }
-    let(:slot) { create :slot, tournament: tournament }
-    let(:matchup) { create :matchup, slot: slot }
-    let(:steffi) { create :player, first_name: "Steffi", last_name: "Graff" }
-    let(:venus) { create :player, first_name: "Venus", last_name: "Williams" }
-    let(:entrant1) { create :entrant, player: steffi }
-    let(:entrant2) { create :entrant, player: venus }
-    let!(:opponent1) { create :opponent, matchup: matchup, entrant: entrant1 }
-    let!(:opponent2) { create :opponent, matchup: matchup, entrant: entrant2 }
-    scenario "scoring a matchup" do
-      as_a_user_i_login admin
-      and_i_visit_the_tournaments_page
-      and_i_click_on_a_tournament_link
-      i_see_a_list_of_matchups
-      and_i_click_on_a_matchup
-      i_can_score_it
-      and_i_see_it_scored
-    end
+  let(:admin) { create :admin }
+  let(:user) { create :user }
+  let(:tournament) { create :tournament, name: "French Open", starts_at: 1.day.ago }
+  let(:group_tournament) { create :group_tournament, group: create(:group), tournament: tournament }
+  let!(:entry) { create :entry, name: "My Bracket", user: user, group_tournament: group_tournament }
 
-    def as_a_user_i_login user
-      login_as(user, scope: :user)
-    end
+  let(:entrants) { tournament.entrants.index_by(&:name) }
+  let(:semis) { tournament.slots.where(name: "Semifinals").order(:id) }
+  let(:final) { tournament.slots.find_by!(name: "Final") }
 
-    def and_i_visit_the_tournaments_page
-      visit tournaments_path
-    end
+  before do
+    Draw.new(tournament: tournament, entrants: "(1) Steffi Graf\nVenus Williams\nMonica Seles\n(2) Gabriela Sabatini").save
+    entry.assign_picks(semis[0].id => entrants["Steffi Graf"].id, semis[1].id => entrants["Monica Seles"].id, final.id => entrants["Steffi Graf"].id)
+  end
 
-    def and_i_click_on_a_tournament_link
-      click_link "French Open"
-    end
+  scenario "winners move into the next round and brackets score as results come in" do
+    login_as(admin, scope: :user)
+    visit tournament_path(tournament)
+    within("[role=region][aria-label=Semifinals]") { expect(page).to have_text "(1) Steffi Graf v Venus Williams" }
+    expect(page).to have_no_css "h2", text: "Final"
 
-    def i_see_a_list_of_matchups
-      expect(page).to have_text "Steffi Graff v Venus Williams"
-    end
+    mark "(1) Steffi Graf v Venus Williams", "(1) Steffi Graf"
+    expect(page).to have_text "Result saved"
+    within("tr", text: "(1) Steffi Graf v Venus Williams") { expect(page).to have_css ".badge-success", text: "(1) Steffi Graf" }
+    expect(page).to have_css "h2", text: "Final"
+    expect(page).to have_text "(1) Steffi Graf v TBD"
+    expect(page).to have_no_link "(1) Steffi Graf v TBD"
 
-    def and_i_click_on_a_matchup
-      click_link "Steffi Graff v Venus Williams"
-    end
+    mark "Monica Seles v (2) Gabriela Sabatini", "(2) Gabriela Sabatini"
+    mark "(1) Steffi Graf v (2) Gabriela Sabatini", "(1) Steffi Graf"
+    within("tr", text: "(1) Steffi Graf v (2) Gabriela Sabatini") { expect(page).to have_css ".badge-success", text: "(1) Steffi Graf" }
 
-    def i_can_score_it
-      check "Venus Williams"
-      click_button "Save result"
-    end
+    login_as(user, scope: :user)
+    visit group_tournament_entry_path(group_tournament, entry)
+    expect(page).to have_css ".badge", text: "30 points"
+  end
 
-    def and_i_see_it_scored
-      within("tr", text: "Steffi Graff v Venus Williams") { expect(page).to have_css ".badge-success", text: "Venus Williams" }
-    end
+  scenario "fixing a result takes the wrong winner back out of the next round" do
+    login_as(admin, scope: :user)
+    visit tournament_path(tournament)
+    mark "(1) Steffi Graf v Venus Williams", "Venus Williams"
+    expect(page).to have_text "Venus Williams v TBD"
+
+    mark "(1) Steffi Graf v Venus Williams", "(1) Steffi Graf"
+    expect(page).to have_text "(1) Steffi Graf v TBD"
+    expect(page).to have_no_text "Venus Williams v TBD"
+
+    mark "(1) Steffi Graf v Venus Williams", "No result yet"
+    expect(page).to have_no_css "h2", text: "Final"
+  end
+
+  scenario "a result that can't be saved shows the form again" do
+    login_as(admin, scope: :user)
+    visit tournament_path(tournament)
+    click_link "(1) Steffi Graf v Venus Williams"
+    page.driver.submit :patch, matchup_path(semis[0].matchup), matchup: { winner_id: entrants["Monica Seles"].id }
+    expect(page.status_code).to eq 422
+    expect(page).to have_text "Winner has to be one of the two players"
+    expect(page).to have_button "Save result"
+  end
+
+  scenario "a request without a winner changes nothing" do
+    login_as(admin, scope: :user)
+    semis[0].matchup.record_winner(entrants["Steffi Graf"].id)
+    page.driver.submit :patch, matchup_path(semis[0].matchup), {}
+    expect(page.status_code).to eq 400
+    expect(semis[0].matchup.reload.winner.entrant.name).to eq "Steffi Graf"
+  end
+
+  scenario "results can't be marked before picks lock" do
+    tournament.update!(starts_at: 1.day.from_now)
+    login_as(admin, scope: :user)
+    visit tournament_path(tournament)
+    expect(page).to have_text "(1) Steffi Graf v Venus Williams"
+    expect(page).to have_no_link "(1) Steffi Graf v Venus Williams"
+  end
+
+  def mark(match, winner)
+    click_link match
+    choose winner
+    click_button "Save result"
   end
 end

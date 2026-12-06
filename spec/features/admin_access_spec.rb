@@ -47,7 +47,7 @@ RSpec.feature "Admin access", type: :feature do
       expect(page).to have_text "Only admins can do that."
 
       page.driver.submit :patch, matchup_path(matchup),
-        matchup: { opponents_attributes: { "0" => { id: opponent2.id, winner: "1" } } }
+        matchup: { winner_id: opponent2.entrant_id }
       expect(page).to have_current_path groups_path
       expect(opponent2.reload.winner).to be_falsey
     end

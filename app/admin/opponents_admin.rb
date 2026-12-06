@@ -1,4 +1,4 @@
-Trestle.resource(:opponents) do
+Trestle.resource(:opponents, readonly: true) do
   menu do
     item :opponents, icon: "fa fa-star"
   end
