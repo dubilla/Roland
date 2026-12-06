@@ -6,7 +6,7 @@
   <%= render "ui/list" do %>
     <% @tournaments.each do |t| %>
       <%= render "ui/list_item", title: t.name, href: tournament_path(t),
-            meta: (t.locked? ? "Picks locked" : safe_join(["Picks lock ", local_time_tag(t.starts_at)])) %>
+            meta: pick_lock_meta(t) %>
     <% end %>
   <% end %>
 <% else %>

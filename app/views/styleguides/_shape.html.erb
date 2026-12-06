@@ -5,13 +5,11 @@
 <% end %>
 <h3 class="form-field-label">Radius</h3>
 <div class="sg-row">
-  <% %w[sm md lg pill].each do |size| %>
+  <% %w[md lg pill].each do |size| %>
     <div class="sg-box" style="border-radius: var(--radius-<%= size %>)"><code>--radius-<%= size %></code></div>
   <% end %>
 </div>
 <h3 class="form-field-label">Shadow</h3>
 <div class="sg-row">
-  <% %w[sm md lg].each do |size| %>
-    <div class="sg-box" style="border-radius: var(--radius-md); box-shadow: var(--shadow-<%= size %>)"><code>--shadow-<%= size %></code></div>
-  <% end %>
+  <div class="sg-box" style="border-radius: var(--radius-md); box-shadow: var(--shadow-sm)"><code>--shadow-sm</code></div>
 </div>

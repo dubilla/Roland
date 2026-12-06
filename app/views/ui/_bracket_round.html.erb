@@ -1,0 +1,7 @@
+<%# locals: (name:, champion: false) -%>
+<div class="<%= class_names("round", "round-champion" => champion) %>" data-round="<%= name %>">
+  <h2 class="round-name"><%= name %></h2>
+  <div class="round-slots">
+    <%= yield %>
+  </div>
+</div>

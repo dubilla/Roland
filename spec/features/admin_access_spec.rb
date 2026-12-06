@@ -64,23 +64,6 @@ RSpec.feature "Admin access", type: :feature do
       expect(page).to have_current_path groups_path
       expect(GroupTournament.where(group: group)).to be_empty
     end
-
-    scenario "i cannot set up entrants or opponents" do
-      [new_entrant_path, entrants_path, new_opponent_path, opponents_path].each do |path|
-        visit path
-        expect(page).to have_current_path groups_path
-      end
-
-      expect {
-        page.driver.submit :post, entrants_path, entrant: { player_id: steffi.id, tournament_id: tournament.id }
-      }.not_to change(Entrant, :count)
-      expect(page).to have_current_path groups_path
-
-      expect {
-        page.driver.submit :post, opponents_path, opponent: { matchup_id: matchup.id, entrant_id: opponent1.entrant_id }
-      }.not_to change(Opponent, :count)
-      expect(page).to have_current_path groups_path
-    end
   end
 
   context "i am an admin" do
@@ -90,13 +73,6 @@ RSpec.feature "Admin access", type: :feature do
       visit "/admin/tournaments"
       expect(page).to have_current_path "/admin/tournaments"
       expect(page).to have_text "French Open"
-    end
-
-    scenario "i can reach the entrant and opponent setup pages" do
-      [new_entrant_path, entrants_path, new_opponent_path, opponents_path].each do |path|
-        visit path
-        expect(page).to have_current_path path
-      end
     end
   end
 

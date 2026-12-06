@@ -20,8 +20,6 @@ Rails.application.routes.draw do
     resources :entries, only: [:new, :create, :show, :destroy]
   end
   resources :entries, only: [:new, :create, :show, :update, :destroy]
-  resources :entrants, only: [:new, :create, :index]
-  resources :opponents, only: [:new, :create, :index]
   resources :tournaments, only: [:index, :show] do
     resource :draw, only: [:new, :create]
   end
