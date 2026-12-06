@@ -1,10 +1,10 @@
 <% content_for :title, @group.name %>
 <% member = @group.users.include?(current_user) %>
 
-<%= render "ui/page_header", eyebrow: "Pool", title: @group.name,
+<%= render "ui/page_header", title: @group.name,
       actions: (render("ui/button", label: "Join this pool", href: new_group_group_membership_path(@group)) unless member) %>
 
-<%= render "ui/card", title: "Tournaments" do %>
+<%= render "ui/section", title: "Tournaments" do %>
   <% if @group.group_tournaments.any? %>
     <%= render "ui/list" do %>
       <% @group.group_tournaments.each do |gt| %>
@@ -13,11 +13,11 @@
       <% end %>
     <% end %>
   <% else %>
-    <%= render "ui/empty_state", title: "No tournaments yet", body: "Once a tournament is added, you can fill out a bracket for it here." %>
+    <p class="text-muted">No tournaments yet.</p>
   <% end %>
 <% end %>
 
-<%= render "ui/card", title: "Members", subtitle: pluralize(@group.users.size, "member") do %>
+<%= render "ui/section", title: "Members", meta: (pluralize(@group.users.size, "member") if @group.users.any?) do %>
   <% if @group.users.any? %>
     <%= render "ui/list" do %>
       <% @group.users.each do |user| %>
@@ -31,7 +31,7 @@
 
 <% if current_user.admin? %>
   <% available = Tournament.unstarted.where.not(id: @group.tournament_ids).order(:starts_at) %>
-  <%= render "ui/card", title: "Add a tournament", subtitle: "Only tournaments that haven't started" do %>
+  <%= render "ui/section", title: "Add a tournament" do %>
     <% if available.any? %>
       <%= render "ui/list" do %>
         <% available.each do |tournament| %>
@@ -41,7 +41,7 @@
         <% end %>
       <% end %>
     <% else %>
-      <%= render "ui/empty_state", title: "Nothing to add", body: "Every upcoming tournament is already in this pool." %>
+      <p class="text-muted">Every upcoming tournament is already in this pool.</p>
     <% end %>
   <% end %>
 <% end %>

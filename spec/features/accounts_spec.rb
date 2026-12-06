@@ -8,7 +8,7 @@ RSpec.feature "Accounts", type: :feature do
     fill_in "Password confirmation", with: "longenough"
     click_button "Sign up"
 
-    expect(page).to have_text "Welcome! You have signed up successfully."
+    expect(page).to have_text "Welcome to Roland."
     expect(page).to have_current_path root_path
     expect(User.find_by(email: "new.player@example.com")).to be_present
   end
@@ -18,8 +18,8 @@ RSpec.feature "Accounts", type: :feature do
 
     visit new_user_password_path
     fill_in "Email", with: "forgetful@example.com"
-    click_button "Send me reset password instructions"
-    expect(page).to have_text "You will receive an email with instructions"
+    click_button "Send reset link"
+    expect(page).to have_text "Check your email for a link to reset your password."
 
     mail = ActionMailer::Base.deliveries.last
     expect(mail.to).to eq ["forgetful@example.com"]
@@ -28,14 +28,14 @@ RSpec.feature "Accounts", type: :feature do
 
     fill_in "New password", with: "newpassword"
     fill_in "Confirm new password", with: "newpassword"
-    click_button "Change my password"
-    expect(page).to have_text "Your password has been changed successfully."
+    click_button "Save password"
+    expect(page).to have_text "Password changed."
 
     Capybara.reset_sessions!
     visit new_user_session_path
     fill_in "Email", with: "forgetful@example.com"
     fill_in "Password", with: "newpassword"
     click_button "Sign in"
-    expect(page).to have_text "Signed in successfully."
+    expect(page).to have_text "Signed in."
   end
 end

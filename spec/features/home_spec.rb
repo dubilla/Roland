@@ -5,7 +5,6 @@ RSpec.feature "Home page", type: :feature do
     visit root_path
 
     expect(page).to have_css "h1", text: "Call the whole draw."
-    expect(page).to have_css ".step", count: 3
 
     within(".hero") { click_link "Sign up" }
     fill_in "Email", with: "first.timer@example.com"

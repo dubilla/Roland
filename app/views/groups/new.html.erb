@@ -5,7 +5,7 @@
 
 <%= render "ui/card" do %>
   <%= form_with model: @group do |f| %>
-    <%= render "ui/form_field", form: f, attribute: :name, label: "Pool name", hint: "Your friends see this when they join.",
+    <%= render "ui/form_field", form: f, attribute: :name, label: "Pool name",
           input: { autofocus: true, placeholder: "Sunday hitters" } %>
     <%= render "ui/form_actions", links: [link_to("Cancel", groups_path)] do %>
       <%= render "ui/button", label: "Create pool", block: true %>

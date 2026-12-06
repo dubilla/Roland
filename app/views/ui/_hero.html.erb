@@ -1,8 +1,7 @@
-<%# locals: (title:, eyebrow: nil, lede: nil, actions: nil) -%>
+<%# locals: (title:, lede: nil, actions: nil) -%>
 <%# The block is decorative art, hidden from assistive tech: never yield links or content there. -%>
 <section class="hero">
   <div class="hero-copy">
-    <% if eyebrow %><span class="eyebrow"><%= eyebrow %></span><% end %>
     <h1 class="hero-title"><%= title %></h1>
     <% if lede %><p class="hero-lede"><%= lede %></p><% end %>
     <% if actions %><div class="hero-actions"><%= actions %></div><% end %>

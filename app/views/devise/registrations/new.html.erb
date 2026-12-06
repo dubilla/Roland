@@ -1,7 +1,7 @@
 <% content_for :title, "Create an account" %>
 <% content_for :narrow, true %>
 
-<%= render "ui/page_header", title: "Create an account", lede: "Join your friends' pools and fill out a bracket before the draw starts." %>
+<%= render "ui/page_header", title: "Create an account" %>
 
 <%= render "ui/card" do %>
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>

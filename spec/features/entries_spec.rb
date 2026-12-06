@@ -138,7 +138,7 @@ RSpec.feature "Entries", type: :feature do
     end
 
     def and_i_see_a_score
-      expect(page).to have_css ".badge", text: "10 points"
+      expect(page).to have_css ".page-header strong", text: "10 points"
     end
   end
 

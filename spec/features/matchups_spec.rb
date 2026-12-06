@@ -24,18 +24,18 @@ RSpec.feature "Matchups", type: :feature do
 
     mark "(1) Steffi Graf v Venus Williams", "(1) Steffi Graf"
     expect(page).to have_text "Result saved"
-    within("tr", text: "(1) Steffi Graf v Venus Williams") { expect(page).to have_css ".badge-success", text: "(1) Steffi Graf" }
+    within("tr", text: "(1) Steffi Graf v Venus Williams") { expect(page).to have_css "strong", text: "(1) Steffi Graf" }
     expect(page).to have_css "h2", text: "Final"
     expect(page).to have_text "(1) Steffi Graf v TBD"
     expect(page).to have_no_link "(1) Steffi Graf v TBD"
 
     mark "Monica Seles v (2) Gabriela Sabatini", "(2) Gabriela Sabatini"
     mark "(1) Steffi Graf v (2) Gabriela Sabatini", "(1) Steffi Graf"
-    within("tr", text: "(1) Steffi Graf v (2) Gabriela Sabatini") { expect(page).to have_css ".badge-success", text: "(1) Steffi Graf" }
+    within("tr", text: "(1) Steffi Graf v (2) Gabriela Sabatini") { expect(page).to have_css "strong", text: "(1) Steffi Graf" }
 
     login_as(user, scope: :user)
     visit group_tournament_entry_path(group_tournament, entry)
-    expect(page).to have_css ".badge", text: "30 points"
+    expect(page).to have_css ".page-header strong", text: "30 points"
   end
 
   scenario "fixing a result takes the wrong winner back out of the next round" do

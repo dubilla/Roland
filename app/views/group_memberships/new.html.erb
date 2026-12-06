@@ -1,13 +1,11 @@
 <% content_for :title, "Join #{@group.name}" %>
 <% content_for :narrow, true %>
 
-<%= render "ui/page_header", eyebrow: "Pool", title: "Join #{@group.name}" %>
+<%= render "ui/page_header", title: "Join #{@group.name}",
+      lede: [pluralize(@group.users.size, "member"), pluralize(@group.group_tournaments.size, "tournament")].join(" · ") %>
 
-<%= render "ui/card" do %>
-  <p>You'll see the pool's tournaments and can fill out a bracket for each one.</p>
-  <%= form_with model: [@group, @group_membership] do %>
-    <%= render "ui/form_actions", links: [link_to("Not now", group_path(@group))] do %>
-      <%= render "ui/button", label: "Join pool", block: true %>
-    <% end %>
+<%= form_with model: [@group, @group_membership] do %>
+  <%= render "ui/form_actions", links: [link_to("Not now", group_path(@group))] do %>
+    <%= render "ui/button", label: "Join pool", block: true %>
   <% end %>
 <% end %>

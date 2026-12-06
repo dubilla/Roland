@@ -5,7 +5,7 @@
 
 <%= render "ui/card" do %>
   <%= form_with model: @entry, url: group_tournament_entries_path(@group_tournament) do |f| %>
-    <%= render "ui/form_field", form: f, attribute: :name, label: "Bracket name", hint: "Everyone in the pool sees this on the standings.",
+    <%= render "ui/form_field", form: f, attribute: :name, label: "Bracket name",
           input: { autofocus: true, placeholder: "Upset special" } %>
     <%= render "ui/form_actions", links: [link_to("Cancel", group_tournament_path(@group_tournament))] do %>
       <%= render "ui/button", label: "Start picking", block: true %>

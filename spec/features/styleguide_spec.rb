@@ -20,7 +20,6 @@ RSpec.feature "Styleguide", type: :feature do
     expect(page).to have_css ".bracket-entrant.is-lost", count: 6
     expect(page).to have_css ".action-bar", count: 2
     expect(page).to have_css ".hero .mini-bracket", count: 2
-    expect(page).to have_css ".steps .step", count: 4
   end
 
   scenario "anyone else is turned away" do

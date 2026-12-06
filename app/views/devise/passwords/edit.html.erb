@@ -4,7 +4,7 @@
 <%= render "ui/page_header", title: "Choose a new password" %>
 
 <% if resource.errors[:reset_password_token].any? %>
-  <%= render "ui/flash", message: "This reset link has expired or was already used. Ask for a new one below.", tone: "alert" %>
+  <%= render "ui/flash", message: safe_join(["This reset link has expired or was already used. ", link_to("Send a new one", new_user_password_path), "."]), tone: "alert" %>
 <% end %>
 
 <%= render "ui/card" do %>
@@ -13,6 +13,6 @@
     <%= render "ui/form_field", form: f, attribute: :password, as: :password_field, label: "New password",
           hint: ("At least #{@minimum_password_length} characters." if @minimum_password_length), input: { autofocus: true, autocomplete: "new-password" } %>
     <%= render "ui/form_field", form: f, attribute: :password_confirmation, as: :password_field, label: "Confirm new password", input: { autocomplete: "new-password" } %>
-    <%= render "devise/shared/links", submit_label: "Change my password" %>
+    <%= render "devise/shared/links", submit_label: "Save password" %>
   <% end %>
 <% end %>

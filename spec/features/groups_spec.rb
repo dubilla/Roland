@@ -69,7 +69,7 @@ RSpec.feature "Groups", type: :feature do
       click_link "Join this pool"
       expect(page).to have_text "Join Open Group"
       click_button "Join pool"
-      within("section.card", text: "Members") { expect(page).to have_text user.email }
+      within("section", text: "Members") { expect(page).to have_text user.email }
     end
 
   end

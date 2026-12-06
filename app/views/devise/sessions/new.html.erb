@@ -1,7 +1,7 @@
 <% content_for :title, "Sign in" %>
 <% content_for :narrow, true %>
 
-<%= render "ui/page_header", title: "Sign in", lede: "Pick your bracket, then watch the results roll in." %>
+<%= render "ui/page_header", title: "Sign in" %>
 
 <%= render "ui/card" do %>
   <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>

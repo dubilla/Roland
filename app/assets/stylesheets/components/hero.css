@@ -39,7 +39,6 @@
   background: var(--color-brand);
   border-bottom: var(--rule-width) solid var(--highlight);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
   max-width: 30rem;
   padding: var(--space-5);
 }

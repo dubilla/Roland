@@ -3,7 +3,7 @@
 <% mine = @group_tournament.entries.find { |entry| entry.user == current_user } %>
 
 <%= render "ui/page_header", eyebrow: link_to(@group_tournament.group.name, group_path(@group_tournament.group)), title: @group_tournament.tournament_name,
-      lede: pick_lock_status(tournament),
+      lede: pick_lock_meta(tournament),
       actions: (render("ui/button", label: "Fill out a bracket", href: new_group_tournament_entry_path(@group_tournament)) unless tournament.locked? || mine || @group_tournament.entries.none?) %>
 
 <% if @standings && @group_tournament.entries.any? %>
@@ -52,6 +52,6 @@
   <p class="page-note">Everyone's picks are hidden until picks lock.</p>
 <% else %>
   <%= render "ui/empty_state", title: "No brackets yet",
-        body: (tournament.locked? ? "Picks locked before anyone filled out a bracket." : "Be the first to fill one out. Nobody sees your picks until they lock."),
+        body: (tournament.locked? ? "Picks locked before anyone filled one out." : "Nobody sees your picks until they lock."),
         action: (render("ui/button", label: "Fill out a bracket", href: new_group_tournament_entry_path(@group_tournament)) unless tournament.locked?) %>
 <% end %>
