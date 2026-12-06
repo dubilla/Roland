@@ -28,6 +28,13 @@ class Tournament < ApplicationRecord
     end
   end
 
+  def eliminated_entrant_ids
+    Opponent.joins(matchup: :slot)
+      .where(slots: { tournament_id: id }, winner: [false, nil])
+      .where(matchup_id: Opponent.where(winner: true).select(:matchup_id))
+      .pluck(:entrant_id).to_set
+  end
+
   def slot_depth
     slots.map(&:depth).max
   end

@@ -37,7 +37,7 @@ RSpec.feature "Pick lock", type: :feature do
       expect(page).to have_text "Picks locked"
       expect(page).to have_no_button "Delete"
 
-      click_link "View"
+      click_link "My Bracket"
       expect(page).to have_text "Picks locked"
       expect(page).to have_no_button "Save picks"
       expect(page).to have_no_field type: "radio"

@@ -34,6 +34,7 @@ Rails.application.routes.draw do
     resources :tournaments, only: [:index, :show, :create, :update] do
       resource :draw, only: [:create, :destroy]
     end
+    resources :matchups, only: [:update]
   end
 
   # Example resource route with options:

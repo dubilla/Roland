@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe Entry, "#score", type: :model do
+RSpec.describe EntryScore, type: :model do
   let(:tournament) { create :tournament, starts_at: 1.day.ago }
   let(:group_tournament) { create :group_tournament, group: create(:group), tournament: tournament }
   let(:entry) { create :entry, user: create(:user), group_tournament: group_tournament }
@@ -16,7 +16,7 @@ RSpec.describe Entry, "#score", type: :model do
   end
 
   def points
-    Entry.find(entry.id).score.points
+    Standings.new(group_tournament).row_for(entry).score.points
   end
 
   it "is zero before any results" do
@@ -32,12 +32,36 @@ RSpec.describe Entry, "#score", type: :model do
     expect(points).to eq 30
   end
 
+  def max_points
+    Standings.new(group_tournament).row_for(entry).score.max_points
+  end
+
+  it "can reach every pick's points before any results" do
+    expect(max_points).to eq 40
+  end
+
+  it "drops what a pick could have scored once its player is out" do
+    semis[1].matchup.record_winner(entrants["Dee"].id)
+    expect(max_points).to eq 30
+
+    semis[0].matchup.record_winner(entrants["Bea"].id)
+    expect(max_points).to eq 0
+  end
+
   it "follows a corrected result" do
     semis[0].matchup.record_winner(entrants["Ana"].id)
     expect(points).to eq 10
 
     semis[0].matchup.record_winner(entrants["Bea"].id)
     expect(points).to eq 0
+  end
+end
+
+RSpec.describe Entry, type: :model do
+  it "needs a name" do
+    entry = Entry.new(name: " ", user: create(:user), group_tournament: create(:group_tournament, group: create(:group), tournament: create(:tournament)))
+    expect(entry).not_to be_valid
+    expect(entry.errors[:name]).to be_present
   end
 end
 

@@ -21,7 +21,9 @@ FactoryBot.define do
 
   factory :group_tournament
 
-  factory :entry
+  factory :entry do
+    name { 'My Bracket' }
+  end
 
   factory :slot do
     tournament
