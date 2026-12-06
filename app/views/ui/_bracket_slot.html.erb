@@ -1,6 +1,8 @@
 <%# locals: (label: nil, data: {}) -%>
-<%= tag.section class: "bracket-slot", role: ("radiogroup" if label), aria: { label: label }, data: data do %>
-  <ul class="entrants">
-    <%= yield %>
-  </ul>
-<% end %>
+<div class="bracket-cell">
+  <%= tag.section class: "bracket-slot", role: ("radiogroup" if label), aria: { label: label }, data: data do %>
+    <ul class="entrants">
+      <%= yield %>
+    </ul>
+  <% end %>
+</div>

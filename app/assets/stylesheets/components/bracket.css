@@ -1,7 +1,50 @@
-.bracket {
+.bracket-frame {
   --round-width: 11.5rem;
+  --round-gap: var(--space-5);
+  --connector: var(--border-width) solid var(--color-border-strong);
+}
+
+.bracket-nav {
   display: flex;
-  gap: var(--space-3);
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bracket-nav-round {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  text-transform: uppercase;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.bracket-nav-round:hover {
+  background: var(--color-sunken);
+}
+
+.bracket-nav-round:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.bracket-nav-round[aria-current="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.bracket {
   margin: 0 calc(-1 * var(--space-4));
   max-height: 85vh;
   max-height: calc(100dvh - 5rem);
@@ -12,9 +55,19 @@
   scroll-snap-type: x proximity;
 }
 
+.bracket-rounds {
+  display: flex;
+  gap: var(--round-gap);
+  width: max-content;
+}
+
 @media (min-width: 40rem) {
-  .bracket {
+  .bracket-frame {
     --round-width: 13.5rem;
+    --round-gap: var(--space-6);
+  }
+
+  .bracket {
     margin: 0 calc(-1 * var(--space-5));
     padding: 0 var(--space-5) var(--space-4);
     scroll-padding-inline: var(--space-5);
@@ -47,7 +100,67 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: space-around;
+}
+
+.bracket-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-1) 0;
+  position: relative;
+}
+
+.round:not(.round-champion) .bracket-cell::after {
+  border-right: var(--connector);
+  content: "";
+  left: 100%;
+  position: absolute;
+  width: calc(var(--round-gap) / 2);
+}
+
+.round:not(.round-champion) .bracket-cell:nth-child(odd)::after {
+  border-top: var(--connector);
+  bottom: 0;
+  top: 50%;
+}
+
+.round:not(.round-champion) .bracket-cell:nth-child(even)::after {
+  border-bottom: var(--connector);
+  bottom: 50%;
+  top: 0;
+}
+
+.round .bracket-cell:only-child::after {
+  display: none;
+}
+
+/* Phones stack each round with its matchups in the pairs that meet next */
+@media (max-width: 47.99rem) {
+  .bracket-cell:nth-child(odd):not(:first-child) {
+    margin-top: var(--space-4);
+  }
+}
+
+/* Wider screens lay the bracket out as a tree: each matchup sits between the two that feed it */
+@media (min-width: 48rem) {
+  .bracket-cell {
+    flex: 1;
+  }
+
+  .round + .round .bracket-cell::before {
+    border-top: var(--connector);
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: calc(var(--round-gap) / 2);
+  }
+
+  .round:has(+ .round-champion) .bracket-cell:only-child::after {
+    border-right: 0;
+    bottom: auto;
+    display: block;
+  }
 }
 
 .bracket-slot {
@@ -55,7 +168,6 @@
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  margin: var(--space-1) 0;
   overflow: hidden;
 }
 

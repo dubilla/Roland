@@ -1,6 +1,6 @@
 <%# locals: (accent:) -%>
-<div class="bracket">
-  <%= render "ui/bracket_round", name: "Filling out" do %>
+<%= render "ui/bracket", round_names: ["Semifinals", "Final", "Champion"] do %>
+  <%= render "ui/bracket_round", name: "Semifinals" do %>
     <%= render "ui/bracket_slot", label: "Sample match" do %>
       <% [["(1) Jannik Sinner", true], ["Qualifier", false]].each_with_index do |(name, checked), i| %>
         <%= render "ui/bracket_contender", name: name do %>
@@ -16,19 +16,16 @@
       <% end %>
     <% end %>
   <% end %>
-  <%= render "ui/bracket_round", name: "Results" do %>
+  <%= render "ui/bracket_round", name: "Final" do %>
     <%= render "ui/bracket_slot" do %>
       <%= render "ui/bracket_entrant", name: "(1) Jannik Sinner", result: "won", picked: true %>
       <%= render "ui/bracket_entrant", name: "Learner Tien", result: "lost" %>
     <% end %>
-    <%= render "ui/bracket_slot" do %>
-      <%= render "ui/bracket_entrant", name: "(5) Jack Draper", picked: true %>
-      <%= render "ui/bracket_entrant", name: nil %>
-    <% end %>
   <% end %>
   <%= render "ui/bracket_round", name: "Champion", champion: true do %>
     <%= render "ui/bracket_slot" do %>
-      <%= render "ui/bracket_entrant", name: "(1) Jannik Sinner", picked: true %>
+      <%= render "ui/bracket_entrant", name: nil %>
     <% end %>
   <% end %>
-</div>
+<% end %>
+

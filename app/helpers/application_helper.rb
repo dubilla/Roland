@@ -11,6 +11,19 @@ module ApplicationHelper
     pick&.result
   end
 
+  def bracket_round_names(bracket)
+    bracket.rounds.map(&:name) + (bracket.final_slots.any? ? ["Champion"] : [])
+  end
+
+  def bracket_round_abbreviation(name)
+    case name
+    when "Quarterfinals" then "QF"
+    when "Semifinals" then "SF"
+    when /\ARound of (\d+)\z/ then "R#{$1}"
+    else name
+    end
+  end
+
   def local_time_tag(time)
     time_tag time, time.strftime("%a %b %-d, %-l:%M %p ET"), class: "local-time"
   end
