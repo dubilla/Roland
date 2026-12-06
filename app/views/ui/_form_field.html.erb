@@ -5,11 +5,19 @@
 <% hint_id = "#{field_id}_hint" if hint %>
 <% error_id = "#{field_id}_error" if messages.any? %>
 <% html = input.merge(
-     class: class_names("form-field-input" => as != :check_box, input[:class] => input[:class].present?),
+     class: class_names("form-field-input" => ![:check_box, :radio_buttons].include?(as), input[:class] => input[:class].present?),
      aria: { describedby: [hint_id, error_id].compact.join(" ").presence, invalid: (true if messages.any?) }.merge(input.fetch(:aria, {}))
    ) %>
-<div class="<%= class_names("form-field", "form-field-invalid" => messages.any?) %>">
-  <% if as == :check_box %>
+<%= content_tag(as == :radio_buttons ? :fieldset : :div, class: class_names("form-field", "form-field-invalid" => messages.any?), aria: ({ describedby: html[:aria][:describedby] } if as == :radio_buttons)) do %>
+  <% if as == :radio_buttons %>
+    <legend class="form-field-label"><%= label_text %></legend>
+    <% choices.each do |choice_label, value| %>
+      <label class="form-field-check">
+        <%= form.radio_button attribute, value, input.except(:aria) %>
+        <span><%= choice_label %></span>
+      </label>
+    <% end %>
+  <% elsif as == :check_box %>
     <label class="form-field-check">
       <%= form.check_box attribute, html.merge(class: input[:class]) %>
       <span><%= label_text %></span>
@@ -24,4 +32,4 @@
   <% end %>
   <% if hint %><p class="form-field-hint" id="<%= hint_id %>"><%= hint %></p><% end %>
   <% if messages.any? %><p class="form-field-error" id="<%= error_id %>"><%= label_text %> <%= messages.first %></p><% end %>
-</div>
+<% end %>

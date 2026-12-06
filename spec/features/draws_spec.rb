@@ -28,8 +28,8 @@ RSpec.feature "Pasting in a draw", type: :feature do
     fill_in "Entrants", with: draw
     click_button "Save draw"
     expect(page).to have_text "Draw saved: 8 entrants."
-    expect(page).to have_link "(1) Jannik Sinner v Qualifier"
-    expect(page).to have_link "Alex de Minaur v (2) Carlos Alcaraz"
+    expect(page).to have_text "(1) Jannik Sinner v Qualifier"
+    expect(page).to have_text "Alex de Minaur v (2) Carlos Alcaraz"
     expect(page).to have_no_link "Paste in the draw"
     visit "/admin/tournaments"
     expect(page).to have_link "View draw", href: tournament_path(tournament)

@@ -1,23 +1,21 @@
 class MatchupsController < ApplicationController
   before_action :require_admin!
+  before_action :load_matchup
 
   def edit
-    @matchup = Matchup.find(params[:id])
   end
 
   def update
-    matchup = Matchup.find(params[:id])
-    matchup.update(update_params)
-    if matchup.save
-      redirect_to tournament_path(matchup.tournament)
+    if @matchup.record_winner(params.expect(matchup: [:winner_id]).fetch(:winner_id))
+      redirect_to tournament_path(@matchup.tournament), notice: "Result saved"
     else
-      render edit
+      render :edit, status: :unprocessable_content
     end
   end
 
   private
 
-  def update_params
-    params.require(:matchup).permit(opponents_attributes: [:id, :winner])
+  def load_matchup
+    @matchup = Matchup.includes(opponents: { entrant: :player }).find(params[:id])
   end
 end

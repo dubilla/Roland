@@ -2,13 +2,12 @@
 <% content_for :title, names %>
 <% content_for :narrow, true %>
 
-<%= render "ui/page_header", eyebrow: @matchup.tournament.name, title: names %>
+<%= render "ui/page_header", eyebrow: @matchup.tournament.name, title: names, lede: @matchup.slot.round_name %>
 
 <%= render "ui/card", title: "Who won?" do %>
   <%= form_with model: @matchup do |f| %>
-    <%= f.fields_for :opponents do |of| %>
-      <%= render "ui/form_field", form: of, attribute: :winner, as: :check_box, label: of.object.entrant.display_name %>
-    <% end %>
+    <%= render "ui/form_field", form: f, attribute: :winner_id, as: :radio_buttons, label: "Winner",
+          choices: @matchup.opponents.map { |o| [o.entrant.display_name, o.entrant_id] } + [["No result yet", ""]] %>
     <%= render "ui/form_actions", links: [link_to("Cancel", tournament_path(@matchup.tournament))] do %>
       <%= render "ui/button", label: "Save result", block: true %>
     <% end %>

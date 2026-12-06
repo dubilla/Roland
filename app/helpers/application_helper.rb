@@ -8,10 +8,7 @@ module ApplicationHelper
   end
 
   def pick_result(pick)
-    winner = pick&.entrant && pick.slot.matchup&.winner
-    return unless winner
-
-    winner.entrant == pick.entrant ? "won" : "lost"
+    pick&.result
   end
 
   def local_time_tag(time)

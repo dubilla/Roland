@@ -6,8 +6,6 @@ class EntryScore
   end
 
   def points
-    @picks.inject(0) do |sum, p|
-      sum + (p.winner ? 1 : 0) * 10 * (2 ** (tournament_round_count - p.slot.depth))
-    end
+    picks.sum { |pick| pick.result == "won" ? 10 * 2**(tournament_round_count - pick.slot.depth) : 0 }
   end
 end

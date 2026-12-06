@@ -50,3 +50,16 @@
 .field_with_errors {
   display: contents;
 }
+
+fieldset.form-field {
+  border: 0;
+  gap: 0;
+  margin-inline: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+fieldset.form-field .form-field-label {
+  margin-bottom: var(--space-1);
+  padding: 0;
+}
