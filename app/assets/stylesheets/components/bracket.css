@@ -163,3 +163,29 @@
   font-weight: var(--weight-black);
   min-height: 3.5rem;
 }
+
+.mini-bracket {
+  align-items: center;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr 1fr;
+}
+
+.mini-bracket-round {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.mini-bracket .round-name {
+  background: none;
+  padding: 0;
+  position: static;
+}
+
+.mini-bracket .bracket-entrant {
+  min-height: 2.25rem;
+}
+
+.mini-bracket .round-champion .bracket-entrant {
+  font-size: var(--text-sm);
+}

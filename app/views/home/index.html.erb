@@ -1,0 +1,24 @@
+<% content_for :title, "Bracket pools with friends" %>
+<% content_for :description, "Run a bracket pool with friends: pick every match before the draw starts, then follow the results." %>
+
+<%= render "ui/hero",
+      eyebrow: "Bracket pools with friends",
+      title: "Call the whole draw.",
+      lede: "Pick a winner in every match before the tournament starts. As results come in, your picks score points and you find out who really knows tennis.",
+      actions: safe_join([
+        render("ui/button", label: "Sign up", href: new_user_registration_path),
+        render("ui/button", label: "Sign in", href: new_user_session_path, variant: "secondary")
+      ]) do %>
+  <%= render "home/sample_bracket" %>
+<% end %>
+
+<%= render "ui/steps", title: "How it works", steps: [
+      { title: "Join a pool", body: "Join your friends' pool. Everyone in it picks the same tournaments." },
+      { title: "Fill out your bracket", body: "Pick every match from the first round to the final. Picks lock when play begins." },
+      { title: "Follow the results", body: "Every right pick scores, and later rounds are worth more. Your bracket shows what you got right as it happens." }
+    ] %>
+
+<%= render "ui/card", title: "Your next draw is waiting", accent: true do %>
+  <p>Make an account so you're ready the moment picks open.</p>
+  <%= render "ui/button", label: "Sign up", href: new_user_registration_path %>
+<% end %>
