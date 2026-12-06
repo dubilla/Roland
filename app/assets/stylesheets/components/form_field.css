@@ -37,6 +37,7 @@
 .form-field-check {
   align-items: center;
   display: flex;
+  cursor: pointer;
   gap: var(--space-2);
   min-height: var(--tap-target);
 }

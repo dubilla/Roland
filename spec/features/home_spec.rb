@@ -35,6 +35,6 @@ RSpec.feature "Home page", type: :feature do
 
     expect(page).to have_css "h1", text: "Pools"
     expect(page).to have_no_css ".hero"
-    within("header.site-header") { expect(page).to have_link "Your pools" }
+    within("header.site-header") { expect(page).to have_link "Pools" }
   end
 end

@@ -16,21 +16,11 @@
 <% end %>
 
 <% if @api_tokens.any? %>
-  <%= render "ui/table", label: "API tokens" do %>
-    <thead>
-      <tr><th scope="col">Name</th><th scope="col">Created</th><th scope="col">Last used</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
-    </thead>
-    <tbody>
-      <% @api_tokens.each do |token| %>
-        <tr>
-          <td><strong><%= token.name %></strong></td>
-          <td><%= local_time_tag(token.created_at) %></td>
-          <td><%= token.last_used_at ? local_time_tag(token.last_used_at) : "Never" %></td>
-          <td class="table-actions">
-            <%= render "ui/button", label: "Revoke", href: api_token_path(token), method: :delete, variant: "danger", size: "sm", data: { confirm: "Revoke #{token.name}?" } %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
+  <%= render "ui/list", label: "API tokens" do %>
+    <% @api_tokens.each do |token| %>
+      <%= render "ui/list_item", title: token.name,
+            meta: safe_join(["Created ", local_time_tag(token.created_at), " · ", (token.last_used_at ? safe_join(["Last used ", local_time_tag(token.last_used_at)]) : "Never used")]),
+            actions: render("ui/button", label: "Revoke", href: api_token_path(token), method: :delete, variant: "danger", size: "sm", data: { confirm: "Revoke #{token.name}?" }) %>
+    <% end %>
   <% end %>
 <% end %>

@@ -1,4 +1,4 @@
-<%# locals: () -%>
-<ul class="list">
+<%# locals: (label: nil) -%>
+<%= tag.ul class: "list", aria: { label: label } do %>
   <%= yield %>
-</ul>
+<% end %>

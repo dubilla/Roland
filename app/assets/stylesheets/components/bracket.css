@@ -29,8 +29,10 @@
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-.bracket-nav-round:hover {
-  background: var(--color-sunken);
+@media (hover: hover) {
+  .bracket-nav-round:not([aria-current="true"]):hover {
+    background: var(--color-sunken);
+  }
 }
 
 .bracket-nav-round:focus-visible {
@@ -204,8 +206,10 @@
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-.contender:hover {
-  background: var(--color-sunken);
+@media (hover: hover) {
+  .contender:not(:has(input:checked, input:disabled)):hover {
+    background: var(--color-sunken);
+  }
 }
 
 .contender:has(input:focus-visible) {
@@ -225,10 +229,6 @@
 
 .contender:has(input:disabled) {
   cursor: default;
-}
-
-.contender:has(input:disabled):hover {
-  background: none;
 }
 
 .contender-name:empty::before,

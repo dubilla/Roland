@@ -17,7 +17,7 @@ RSpec.feature "Entry ownership", type: :feature do
 
   scenario "i cannot see someone else's entry before lock" do
     visit group_tournament_path(group_tournament)
-    within("tr", text: "Rival Bracket") { expect(page).to have_no_link "View" }
+    within("li", text: "Rival Bracket") { expect(page).to have_no_link "View" }
 
     [group_tournament_entry_path(group_tournament, rival_entry), entry_path(rival_entry)].each do |path|
       visit path
@@ -37,7 +37,7 @@ RSpec.feature "Entry ownership", type: :feature do
 
   scenario "i cannot delete someone else's entry" do
     visit group_tournament_path(group_tournament)
-    within("tr", text: "Rival Bracket") { expect(page).to have_no_button "Delete" }
+    within("li", text: "Rival Bracket") { expect(page).to have_no_button "Delete" }
 
     [group_tournament_entry_path(group_tournament, rival_entry), entry_path(rival_entry)].each do |path|
       page.driver.submit :delete, path, {}
