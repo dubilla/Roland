@@ -18,7 +18,7 @@
           <td>
             <%= link_to row.entry.name, group_tournament_entry_path(@group_tournament, row.entry) %>
             <% if row.entry.user == current_user %><%= render "ui/badge", label: "Yours", tone: "accent" %><% end %>
-            <div class="text-muted"><%= row.entry.user.email %></div>
+            <div class="table-detail"><%= row.entry.user.email %></div>
           </td>
           <td class="num"><strong><%= row.score.points %></strong></td>
           <td class="num"><%= row.score.max_points %></td>
@@ -28,26 +28,18 @@
   <% end %>
   <p class="page-note">Max is the most a bracket can still finish with.</p>
 <% elsif @group_tournament.entries.any? %>
-  <%= render "ui/table", label: "Brackets" do %>
-    <thead>
-      <tr><th scope="col">Bracket</th><th scope="col">Player</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
-    </thead>
-    <tbody>
-      <% @group_tournament.entries.each do |entry| %>
-        <% own = entry.user == current_user %>
-        <tr>
-          <td><strong><%= entry.name %></strong> <% if own %><%= render "ui/badge", label: "Yours", tone: "accent" %><% end %></td>
-          <td><%= entry.user.email %></td>
-          <td class="table-actions">
-            <% if own %>
-              <%= render "ui/button", label: "Edit", href: group_tournament_entry_path(@group_tournament, entry), variant: "secondary", size: "sm" %>
-              <%= render "ui/button", label: "Delete", href: group_tournament_entry_path(@group_tournament, entry), method: :delete, variant: "danger", size: "sm",
-                    data: { confirm: "Delete #{entry.name}? Your picks go with it." } %>
-            <% end %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
+  <%= render "ui/list", label: "Brackets" do %>
+    <% @group_tournament.entries.each do |entry| %>
+      <% own = entry.user == current_user %>
+      <%= render "ui/list_item",
+            title: safe_join([entry.name, (render("ui/badge", label: "Yours", tone: "accent") if own)].compact, " "),
+            meta: entry.user.email,
+            actions: (safe_join([
+              render("ui/button", label: "Edit", href: group_tournament_entry_path(@group_tournament, entry), variant: "secondary", size: "sm"),
+              render("ui/button", label: "Delete", href: group_tournament_entry_path(@group_tournament, entry), method: :delete, variant: "danger", size: "sm",
+                data: { confirm: "Delete #{entry.name}? Your picks go with it." })
+            ]) if own) %>
+    <% end %>
   <% end %>
   <p class="page-note">Everyone's picks are hidden until picks lock.</p>
 <% else %>

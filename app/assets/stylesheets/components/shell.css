@@ -2,12 +2,12 @@
   container: shell / inline-size;
   margin: 0 auto;
   max-width: var(--content-width);
-  padding: var(--space-5) var(--space-4) var(--space-7);
+  padding: var(--space-5) max(var(--space-4), env(safe-area-inset-right)) var(--space-7) max(var(--space-4), env(safe-area-inset-left));
 }
 
 @media (min-width: 40rem) {
   .shell-main {
-    padding: var(--space-6) var(--space-5) var(--space-8);
+    padding: var(--space-6) max(var(--space-5), env(safe-area-inset-right)) var(--space-8) max(var(--space-5), env(safe-area-inset-left));
   }
 }
 

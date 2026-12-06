@@ -8,7 +8,7 @@ RSpec.feature "App shell", type: :feature do
       expect(page).to have_link "Roland"
       expect(page).to have_link "Sign in"
       expect(page).to have_link "Sign up"
-      expect(page).to have_no_link "Your pools"
+      expect(page).to have_no_link "Pools"
       expect(page).to have_no_button "Sign out"
     end
   end
@@ -19,7 +19,7 @@ RSpec.feature "App shell", type: :feature do
 
     within "header.site-header" do
       expect(page).to have_no_link "Admin"
-      click_link "Your pools"
+      click_link "Pools"
     end
     expect(page).to have_current_path groups_path
 

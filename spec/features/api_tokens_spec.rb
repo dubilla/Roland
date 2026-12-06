@@ -14,9 +14,9 @@ RSpec.feature "API tokens", type: :feature do
 
     visit api_tokens_path
     expect(page).to have_no_text plaintext
-    within("tr", text: "My laptop") { expect(page).to have_text "Never" }
+    within("li", text: "My laptop") { expect(page).to have_text "Never used" }
 
-    within("tr", text: "My laptop") { click_button "Revoke" }
+    within("li", text: "My laptop") { click_button "Revoke" }
     expect(page).to have_text "Token revoked."
     expect(ApiToken.authenticate(plaintext)).to be_nil
   end
