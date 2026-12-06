@@ -16,9 +16,6 @@ RSpec.feature "Brackets of any size", type: :feature do
     click_link "Fill out a bracket", match: :first
     fill_in "Bracket name", with: "Tiny"
     click_button "Start picking"
-    entry = Entry.find_by!(name: "Tiny")
-
-    visit group_tournament_entry_path(group_tournament, entry)
     expect(page).to have_css ".round-name", text: "Semifinals"
     expect(page).to have_css ".round-name", text: "Final"
     expect(page).to have_css ".round-name", text: "Champion"

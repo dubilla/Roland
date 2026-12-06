@@ -13,7 +13,7 @@ class EntriesController < ApplicationController
       @entry.picks.build(slot: s)
     end
     if @entry.save
-      redirect_to @entry.group_tournament
+      redirect_to @entry
     else
       render 'new', status: :unprocessable_content
     end
