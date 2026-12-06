@@ -83,7 +83,7 @@ A tennis bracket pool: users join groups, fill out brackets for tournaments and 
 
 ## Tests
 
-Specs live in `spec/` (RSpec + Capybara feature specs on rack_test). Feature specs sign in with `login_as(user, scope: :user)`; every app page requires sign-in.
+Specs live in `spec/` (RSpec + Capybara feature specs on rack_test). Feature specs sign in with `login_as(user, scope: :user)`; every app page except the home page requires sign-in. Tag a feature `js: true` to run it in headless Chrome through Cuprite (`spec/support/cuprite.rb`, phone-sized window); `HEADLESS=0` shows the browser.
 
 ## Admin API and `bin/roland`
 
