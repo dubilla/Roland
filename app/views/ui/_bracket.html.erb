@@ -1,0 +1,15 @@
+<%# locals: (round_names:) -%>
+<div class="bracket-frame" data-bracket>
+  <% if round_names.size > 2 %>
+    <nav class="bracket-nav" aria-label="Rounds">
+      <% round_names.each do |name| %>
+        <button type="button" class="bracket-nav-round" data-bracket-jump="<%= name %>" aria-label="<%= name %>"><%= bracket_round_abbreviation(name) %></button>
+      <% end %>
+    </nav>
+  <% end %>
+  <div class="bracket">
+    <div class="bracket-rounds">
+      <%= yield %>
+    </div>
+  </div>
+</div>

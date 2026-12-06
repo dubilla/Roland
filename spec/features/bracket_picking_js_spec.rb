@@ -77,4 +77,13 @@ RSpec.feature "Picking a bracket in the browser", type: :feature, js: true do
     expect(champion.text).to be_empty
     expect(page).to have_text "5 of 7 picks made"
   end
+
+  scenario "the round strip jumps to a round and marks it" do
+    expect(page).to have_css "[data-bracket-jump='Quarterfinals'][aria-current='true']"
+
+    click_button "Final"
+
+    expect(page).to have_css "[data-bracket-jump='Final'][aria-current='true']"
+    expect(page).to have_no_css "[data-bracket-jump='Quarterfinals'][aria-current='true']"
+  end
 end

@@ -1,4 +1,4 @@
-<div class="bracket">
+<%= render "ui/bracket", round_names: bracket_round_names(bracket) do %>
   <% bracket.rounds.each do |round| %>
     <%= render "ui/bracket_round", name: round.name do %>
       <% round.slots.each do |slot| %>
@@ -23,4 +23,4 @@
       <% end %>
     <% end %>
   <% end %>
-</div>
+<% end %>
