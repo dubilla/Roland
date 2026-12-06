@@ -1,20 +1,19 @@
 .empty-state {
   background: var(--color-surface);
-  border: 2px dashed var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   margin: 0 0 var(--space-5);
-  padding: var(--space-6) var(--space-5);
-  text-align: center;
+  padding: var(--space-5) var(--space-4);
 }
 
 .empty-state-title {
-  font-size: var(--text-lg);
-  margin-bottom: var(--space-2);
+  font-size: var(--text-base);
+  margin-bottom: var(--space-1);
 }
 
 .empty-state-body {
   color: var(--color-text-muted);
-  margin: 0 auto var(--space-4);
+  margin: 0 0 var(--space-4);
   max-width: 32rem;
 }
 

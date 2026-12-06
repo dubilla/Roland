@@ -1,0 +1,8 @@
+<%# locals: (title:, meta: nil) -%>
+<section class="section">
+  <header class="section-header">
+    <h2 class="section-title"><%= title %></h2>
+    <% if meta %><p class="section-meta"><%= meta %></p><% end %>
+  </header>
+  <%= yield %>
+</section>

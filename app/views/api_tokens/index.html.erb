@@ -1,6 +1,6 @@
 <% content_for :title, "API tokens" %>
 
-<%= render "ui/page_header", title: "API tokens", lede: "Tokens let scripts manage tournaments and draws on your behalf." %>
+<%= render "ui/page_header", title: "API tokens" %>
 
 <% if @new_token %>
   <%= render "ui/card", title: "Copy this token now", subtitle: "You won't see it again.", accent: true do %>
@@ -10,7 +10,7 @@
 
 <%= render "ui/card", title: "New token" do %>
   <%= form_with model: @api_token, url: api_tokens_path do |f| %>
-    <%= render "ui/form_field", form: f, attribute: :name, label: "Name", hint: "Where you'll use it, so you can revoke it later.", input: { placeholder: "My laptop" } %>
+    <%= render "ui/form_field", form: f, attribute: :name, label: "Name", input: { placeholder: "My laptop" } %>
     <%= render "ui/button", label: "Create token" %>
   <% end %>
 <% end %>

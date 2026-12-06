@@ -8,6 +8,11 @@
   <%= render "ui/list_item", title: "My laptop", meta: "Last used Dec 4",
         actions: render("ui/button", label: "Revoke", variant: "danger", size: "sm", type: "button") %>
 <% end %>
+<%= render layout: "ui/section", locals: { title: "Members", meta: 6 } do %>
+  <%= render layout: "ui/list" do %>
+    <%= render "ui/list_item", title: "dan@example.com", meta: "You" %>
+  <% end %>
+<% end %>
 <%= render layout: "ui/table", locals: { label: "Leaderboard" } do %>
   <thead><tr><th>Entry</th><th class="num">Points</th><th class="num">Max</th></tr></thead>
   <tbody>

@@ -22,7 +22,7 @@ RSpec.feature "Entry ownership", type: :feature do
     [group_tournament_entry_path(group_tournament, rival_entry), entry_path(rival_entry)].each do |path|
       visit path
       expect(page).to have_current_path group_tournament_path(group_tournament)
-      expect(page).to have_text "You can see other entries once picks lock."
+      expect(page).to have_text "You can see other brackets once picks lock."
     end
   end
 
@@ -42,7 +42,7 @@ RSpec.feature "Entry ownership", type: :feature do
     [group_tournament_entry_path(group_tournament, rival_entry), entry_path(rival_entry)].each do |path|
       page.driver.submit :delete, path, {}
       expect(page).to have_current_path group_tournament_path(group_tournament)
-      expect(page).to have_text "You can only delete your own entry."
+      expect(page).to have_text "You can only delete your own bracket."
     end
     expect(Entry.exists?(rival_entry.id)).to be true
   end

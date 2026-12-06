@@ -1,11 +1,11 @@
 <% content_for :title, @tournament.name %>
 
-<%= render "ui/page_header", eyebrow: "Tournament", title: @tournament.name, lede: pick_lock_status(@tournament),
+<%= render "ui/page_header", title: @tournament.name, lede: pick_lock_meta(@tournament),
       actions: (render("ui/button", label: "Paste in the draw", href: new_tournament_draw_path(@tournament)) if current_user.admin? && @tournament.slots.empty?) %>
 
 <% if @rounds.any? %>
   <% @rounds.each do |round_name, matchups| %>
-    <h2><%= round_name %></h2>
+    <%= render "ui/section", title: round_name do %>
     <%= render "ui/table", label: round_name do %>
       <thead>
         <tr><th scope="col">Match</th><th scope="col">Winner</th></tr>
@@ -15,12 +15,13 @@
           <% names = m.opponents.map { |o| o.entrant.display_name }.fill("TBD", m.opponents.size, 2 - m.opponents.size).join(" v ") %>
           <tr>
             <td><%= current_user.admin? && @tournament.locked? && m.ready? ? link_to(names, edit_matchup_path(m)) : names %></td>
-            <td><% if (winner = m.winner) %><%= render "ui/badge", label: winner.display_name, tone: "success" %><% else %><span class="text-muted">TBD</span><% end %></td>
+            <td><% if (winner = m.winner) %><strong><%= winner.display_name %></strong><% else %><span class="text-muted">TBD</span><% end %></td>
           </tr>
         <% end %>
       </tbody>
     <% end %>
+    <% end %>
   <% end %>
 <% else %>
-  <%= render "ui/empty_state", title: "No draw yet", body: "Matches show up here once the draw is in." %>
+  <%= render "ui/empty_state", title: "No draw yet" %>
 <% end %>

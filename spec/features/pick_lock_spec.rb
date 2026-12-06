@@ -48,7 +48,7 @@ RSpec.feature "Pick lock", type: :feature do
       expect(pick.reload.entrant).to eq sinner
 
       page.driver.submit :delete, group_tournament_entry_path(group_tournament, entry), {}
-      expect(page).to have_text "Picks are locked, so entries can't be deleted."
+      expect(page).to have_text "Picks are locked, so brackets can't be deleted."
       expect(Entry.exists?(entry.id)).to be true
     end
 
@@ -59,10 +59,10 @@ RSpec.feature "Pick lock", type: :feature do
       expect(page).to have_no_link "Fill out a bracket"
 
       visit new_group_tournament_entry_path(group_tournament)
-      expect(page).to have_text "Picks are locked, so new entries can't be created."
+      expect(page).to have_text "Picks are locked, so new brackets can't be created."
 
       page.driver.submit :post, group_tournament_entries_path(group_tournament), entry: { name: "Late Bracket" }
-      expect(page).to have_text "Picks are locked, so new entries can't be created."
+      expect(page).to have_text "Picks are locked, so new brackets can't be created."
       expect(group_tournament.entries.count).to eq 0
     end
   end

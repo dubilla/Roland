@@ -22,7 +22,7 @@ class EntriesController < ApplicationController
   def show
     @entry = Entry.includes(group_tournament: { tournament: { slots: { matchup: { opponents: { entrant: :player } } } } }, picks: [{ entrant: :player }, { slot: { matchup: { opponents: :entrant } } }]).find(params[:id])
     unless @entry.user == current_user || @entry.tournament.locked?
-      return redirect_to @entry.group_tournament, alert: "You can see other entries once picks lock."
+      return redirect_to @entry.group_tournament, alert: "You can see other brackets once picks lock."
     end
     @bracket = Bracket.new(@entry.tournament)
     @standings = Standings.new(@entry.group_tournament) if @entry.tournament.locked?
@@ -39,12 +39,12 @@ class EntriesController < ApplicationController
   def destroy
     entry = Entry.find(params[:id])
     if entry.user != current_user
-      redirect_to entry.group_tournament, alert: "You can only delete your own entry."
+      redirect_to entry.group_tournament, alert: "You can only delete your own bracket."
     elsif entry.tournament.locked?
-      redirect_to entry.group_tournament, alert: "Picks are locked, so entries can't be deleted."
+      redirect_to entry.group_tournament, alert: "Picks are locked, so brackets can't be deleted."
     else
       entry.destroy
-      flash[:notice] = "Entry deleted"
+      flash[:notice] = "Bracket deleted"
       redirect_to entry.group_tournament
     end
   end
@@ -54,7 +54,7 @@ class EntriesController < ApplicationController
   def load_unlocked_group_tournament!
     @group_tournament = GroupTournament.find(params[:group_tournament_id])
     if @group_tournament.tournament.locked?
-      redirect_to @group_tournament, alert: "Picks are locked, so new entries can't be created."
+      redirect_to @group_tournament, alert: "Picks are locked, so new brackets can't be created."
     end
   end
 

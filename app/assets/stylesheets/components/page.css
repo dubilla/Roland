@@ -34,3 +34,32 @@
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
+
+.section {
+  margin-bottom: var(--space-6);
+}
+
+.section-header {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.section-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  margin: 0;
+}
+
+.section-meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+.section > :last-child {
+  margin-bottom: 0;
+}

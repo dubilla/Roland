@@ -38,7 +38,7 @@ RSpec.feature "Standings", type: :feature do
     ]
 
     click_link "Their Bracket"
-    expect(page).to have_css ".badge", text: "10 points"
+    expect(page).to have_css ".page-header strong", text: "10 points"
     expect(page).to have_text "2nd of 2 · 30 max · by rival@example.com"
   end
 end

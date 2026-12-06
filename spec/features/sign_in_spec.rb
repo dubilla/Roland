@@ -7,7 +7,7 @@ RSpec.feature "Sign in", type: :feature do
   scenario "a logged-out visitor is sent to sign in, then back to the page they wanted" do
     visit group_path(group)
     expect(page).to have_current_path new_user_session_path
-    expect(page).to have_text "You need to sign in or sign up before continuing."
+    expect(page).to have_text "Sign in or sign up to continue."
 
     fill_in "Email", with: "jason.day@golf.com"
     fill_in "Password", with: "asdfjkl"

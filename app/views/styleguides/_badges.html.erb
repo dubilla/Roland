@@ -7,8 +7,3 @@
   <%= render "ui/badge", label: "Locks soon", tone: "warning" %>
   <%= render "ui/badge", label: "Lost", tone: "danger" %>
 </div>
-<h3 class="form-field-label">Pick lock</h3>
-<div class="sg-row">
-  <%= pick_lock_status(Tournament.new(starts_at: 1.week.from_now.change(hour: 19))) %>
-  <%= pick_lock_status(Tournament.new(locked: true)) %>
-</div>

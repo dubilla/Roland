@@ -6,19 +6,17 @@
 <% total = @bracket.slots_bottom_up.size %>
 <% standing = @standings&.row_for(@entry) %>
 <% details = [
+     pick_lock_meta(tournament),
+     (tag.strong(pluralize(standing.score.points, "point")) if standing),
      ("#{standing.place} of #{@standings.rows.size}" if standing),
      ("#{standing.score.max_points} max" if standing),
      ("by #{@entry.user.email}" unless own)
-   ].compact.join(" · ") %>
+   ].compact %>
 
 <%= render "ui/page_header",
       eyebrow: link_to("#{@entry.group_tournament.group.name} · #{tournament.name}", group_tournament_path(@entry.group_tournament)),
       title: @entry.name,
-      lede: safe_join([
-        pick_lock_status(tournament),
-        (render("ui/badge", label: pluralize(standing.score.points, "point"), tone: "highlight") if standing),
-        (tag.span(details, class: "text-muted") if details.present?)
-      ].compact, " ") %>
+      lede: safe_join(details, " · ") %>
 
 <% if editable %>
   <%= form_with url: entry_path(@entry), method: :patch, class: "bracket-picks", autocomplete: "off", data: { bracket_picks: true } do %>

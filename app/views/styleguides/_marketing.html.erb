@@ -1,10 +1,6 @@
 <%# locals: (accent:) -%>
-<%= render "ui/hero", eyebrow: "Eyebrow", title: "Call the whole draw.",
+<%= render "ui/hero", title: "Call the whole draw.",
       lede: "A hero opens a signed-out page: a headline, a lede, calls to action and a piece of art.",
       actions: safe_join([render("ui/button", label: "Sign up", href: "#marketing"), render("ui/button", label: "Sign in", href: "#marketing", variant: "secondary")]) do %>
   <%= render "home/sample_bracket" %>
 <% end %>
-<%= render "ui/steps", title: "How it works", steps: [
-      { title: "Join a pool", body: "Steps number themselves." },
-      { title: "Fill out your bracket", body: "Three across on wide screens, stacked on a phone." }
-    ] %>

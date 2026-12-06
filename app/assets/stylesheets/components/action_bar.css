@@ -3,7 +3,6 @@
   background: var(--color-surface);
   border-top: var(--border-width) solid var(--color-border);
   bottom: 0;
-  box-shadow: 0 -4px 12px rgb(29 31 28 / 0.06);
   display: flex;
   gap: var(--space-3);
   justify-content: space-between;

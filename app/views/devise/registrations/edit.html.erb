@@ -10,14 +10,14 @@
           hint: "Leave blank to keep your current password.", input: { autocomplete: "new-password" } %>
     <%= render "ui/form_field", form: f, attribute: :password_confirmation, as: :password_field, label: "Confirm new password", input: { autocomplete: "new-password" } %>
     <%= render "ui/form_field", form: f, attribute: :current_password, as: :password_field,
-          hint: "Enter your current password to save these changes.", input: { autocomplete: "current-password" } %>
+          hint: "Needed to save changes.", input: { autocomplete: "current-password" } %>
     <%= render "ui/form_actions" do %>
       <%= render "ui/button", label: "Save changes", block: true %>
     <% end %>
   <% end %>
 <% end %>
 
-<%= render "ui/card", title: "Delete your account", subtitle: "Your entries and picks go with it. This can't be undone." do %>
+<%= render "ui/card", title: "Delete your account", subtitle: "Your brackets and picks go with it. This can't be undone." do %>
   <%= render "ui/button", label: "Delete my account", href: registration_path(resource_name), method: :delete, variant: "danger",
         data: { confirm: "Delete your account? This can't be undone." } %>
 <% end %>

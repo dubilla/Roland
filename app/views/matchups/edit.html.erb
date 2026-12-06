@@ -4,7 +4,7 @@
 
 <%= render "ui/page_header", eyebrow: @matchup.tournament.name, title: names, lede: @matchup.slot.round_name %>
 
-<%= render "ui/card", title: "Who won?" do %>
+<%= render "ui/card" do %>
   <%= form_with model: @matchup do |f| %>
     <%= render "ui/form_field", form: f, attribute: :winner_id, as: :radio_buttons, label: "Winner",
           choices: @matchup.opponents.map { |o| [o.entrant.display_name, o.entrant_id] } + [["No result yet", ""]] %>

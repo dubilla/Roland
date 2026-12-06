@@ -56,10 +56,10 @@ RSpec.feature "Group Tournaments", type: :feature do
   end
 
   def available_tournaments_card
-    find("section.card", text: "Add a tournament")
+    find("section", text: "Add a tournament")
   end
 
   def tournaments_card
-    find("section.card", text: "Tournaments", match: :first)
+    find("section", text: "Tournaments", match: :first)
   end
 end
