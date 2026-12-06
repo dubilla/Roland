@@ -3,6 +3,7 @@
 <head>
   <title><%= safe_join([content_for(:title).presence, "Roland"].compact, " · ") %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <% if content_for?(:description) %><meta name="description" content="<%= content_for(:description) %>"><% end %>
   <meta name="theme-color" content="#1f4d3a">
   <%= stylesheet_link_tag "application", media: "all" %>
   <%= javascript_include_tag "application" %>

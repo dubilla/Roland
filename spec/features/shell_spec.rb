@@ -24,7 +24,7 @@ RSpec.feature "App shell", type: :feature do
     expect(page).to have_current_path groups_path
 
     within("header.site-header") { click_button "Sign out" }
-    expect(page).to have_current_path new_user_session_path
+    expect(page).to have_current_path root_path
     expect(page).to have_css ".flash-notice", text: "Signed out successfully."
   end
 

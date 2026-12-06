@@ -1,0 +1,20 @@
+<div class="mini-bracket">
+  <div class="mini-bracket-round">
+    <span class="round-name">Semifinals</span>
+    <%= render "ui/bracket_slot" do %>
+      <%= render "ui/bracket_entrant", name: "(1) Top seed", result: "won", picked: true %>
+      <%= render "ui/bracket_entrant", name: "(4) Big server", result: "won" %>
+    <% end %>
+    <%= render "ui/bracket_slot" do %>
+      <%= render "ui/bracket_entrant", name: "(2) Big lefty", result: "won", picked: true %>
+      <%= render "ui/bracket_entrant", name: "(3) Clay specialist", result: "lost" %>
+    <% end %>
+  </div>
+  <div class="mini-bracket-round round-champion">
+    <span class="round-name">Final</span>
+    <%= render "ui/bracket_slot" do %>
+      <%= render "ui/bracket_entrant", name: "(1) Top seed", result: "won", picked: true %>
+      <%= render "ui/bracket_entrant", name: "(2) Big lefty", result: "lost" %>
+    <% end %>
+  </div>
+</div>
