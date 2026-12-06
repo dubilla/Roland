@@ -14,6 +14,7 @@ USAGE = <<~TEXT
     update-tournament ID FIELD=VALUE... Change name, starts_at or locked
     draw ID [FILE]                      Paste in a draw from FILE or stdin, one entrant per line
     delete-draw ID                      Delete a draw (only before anyone has an entry)
+    result MATCHUP_ID WINNER            Mark a match's winner by name or entrant id; "" clears it
 
   Settings:
     ROLAND_URL    defaults to https://roland-pool.fly.dev
@@ -51,6 +52,10 @@ class Roland
       end
       request(:post, "/api/tournaments/#{id}/draw", entrants: entrants)
     when "delete-draw" then request(:delete, "/api/tournaments/#{id!(args)}/draw")
+    when "result"
+      id = id!(args)
+      abort USAGE if args.size < 2
+      request(:patch, "/api/matchups/#{id}", matchup: { winner: args.drop(1).join(" ") })
     else
       puts USAGE
       exit(command.nil? || command == "help" ? 0 : 1)

@@ -96,6 +96,7 @@ bin/roland create-tournament "Australian Open 2027 Men" "2027-01-16 19:00"   # E
 bin/roland update-tournament 1 starts_at="2027-01-16 19:00" locked=false
 bin/roland draw 1 draw.txt          # or pipe on stdin; same format as the paste form
 bin/roland delete-draw 1            # only before anyone has an entry
+bin/roland result 12 Nebraska       # mark a winner by name or entrant id; "" clears it
 ```
 
 The API lives under `/api` (`app/controllers/api/`), takes `Authorization: Bearer <token>`, and is admin-only.

@@ -15,7 +15,7 @@ class EntriesController < ApplicationController
     if @entry.save
       redirect_to @entry.group_tournament
     else
-      render 'new'
+      render 'new', status: :unprocessable_content
     end
   end
 
@@ -25,6 +25,7 @@ class EntriesController < ApplicationController
       return redirect_to @entry.group_tournament, alert: "You can see other entries once picks lock."
     end
     @bracket = Bracket.new(@entry.tournament)
+    @standings = Standings.new(@entry.group_tournament) if @entry.tournament.locked?
     @picks_by_slot_id = @entry.picks.index_by(&:slot_id)
     @winners_by_slot_id = @picks_by_slot_id.transform_values(&:entrant)
   end

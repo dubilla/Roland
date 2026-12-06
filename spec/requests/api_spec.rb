@@ -92,4 +92,80 @@ RSpec.describe "Admin API", type: :request do
     get "/api/tournaments/0", headers: headers
     expect(response).to have_http_status(:not_found)
   end
+
+  describe "marking results" do
+    let(:tournament) { create :tournament, starts_at: 1.day.ago }
+    let(:semis) { tournament.slots.where(name: "Semifinals").order(:id) }
+    let(:entrants) { tournament.entrants.index_by(&:name) }
+
+    before { Draw.new(tournament: tournament, entrants: four).save }
+
+    def mark(matchup, winner)
+      patch "/api/matchups/#{matchup.id}", params: { matchup: { winner: winner } }, headers: headers, as: :json
+    end
+
+    it "marks a winner by name, seeded name or entrant id and moves them into the next round" do
+      mark semis[0].matchup, "ana"
+      expect(response).to have_http_status(:ok)
+      expect(json).to include("round" => "Semifinals", "id" => semis[0].matchup.id)
+      expect(json["opponents"].map { |o| [o["name"], o["winner"]] }).to eq [["(1) Ana", true], ["Bea", false]]
+
+      mark semis[1].matchup, "(2) Dee"
+      expect(json["opponents"].map { |o| o["winner"] }).to eq [false, true]
+
+      final = tournament.slots.find_by!(name: "Final").matchup
+      mark final, entrants["Dee"].id.to_s
+      expect(json).to include("round" => "Final")
+      expect(final.reload.winner.entrant.name).to eq "Dee"
+    end
+
+    it "clears a result with a blank winner" do
+      mark semis[0].matchup, "Bea"
+      mark semis[0].matchup, ""
+      expect(response).to have_http_status(:ok)
+      expect(semis[0].matchup.reload.winner).to be_nil
+      expect(tournament.slots.find_by!(name: "Final").matchup).to be_nil
+    end
+
+    it "takes a correction's winner back out of later rounds" do
+      mark semis[0].matchup, "Ana"
+      mark semis[1].matchup, "Dee"
+      mark tournament.slots.find_by!(name: "Final").matchup, "Ana"
+
+      mark semis[0].matchup, "Bea"
+      expect(response).to have_http_status(:ok)
+      final = tournament.slots.find_by!(name: "Final").matchup
+      expect(final.entrants.map(&:name)).to eq ["Bea", "Dee"]
+      expect(final.winner).to be_nil
+    end
+
+    it "leaves the result alone when the winner is missing or malformed" do
+      mark semis[0].matchup, "Bea"
+      [{ matchup: { winner_id: entrants["Ana"].id } }, { matchup: { winner: nil } }, { matchup: "x" }].each do |params|
+        patch "/api/matchups/#{semis[0].matchup.id}", params: params, headers: headers, as: :json
+        expect(response).to have_http_status(:bad_request)
+      end
+      expect(semis[0].matchup.reload.winner.entrant.name).to eq "Bea"
+    end
+
+    it "asks for an entrant id when a name matches both players" do
+      Entrant.where(id: entrants["Bea"].id).update_all(name: "Ana")
+      mark semis[0].matchup, "Ana"
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(json["errors"]).to eq ["More than one player in this match is called Ana. Send (1) Ana or Ana, or an entrant id."]
+    end
+
+    it "explains a winner who isn't in the match" do
+      mark semis[0].matchup, "Cy"
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(json["errors"]).to eq ["Cy isn't in this match. Send (1) Ana or Bea, or an entrant id."]
+    end
+
+    it "refuses results before picks lock" do
+      tournament.update!(starts_at: 1.day.from_now)
+      mark semis[0].matchup, "Bea"
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(json["errors"]).to eq ["Winner can't be marked until picks lock"]
+    end
+  end
 end

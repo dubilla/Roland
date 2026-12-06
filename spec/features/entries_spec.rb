@@ -78,7 +78,7 @@ RSpec.feature "Entries", type: :feature do
     end
 
     def and_i_click_on_the_link_to_my_entry
-      find("tr", text: entry.name).click_link(class: "btn")
+      find("tr", text: entry.name).first("a").click
     end
 
     def i_see_my_bracket
@@ -144,7 +144,7 @@ RSpec.feature "Entries", type: :feature do
   end
 
   def and_i_click_on_the_link_to_my_entry
-    find("tr", text: entry.name).click_link(class: "btn")
+    find("tr", text: entry.name).first("a").click
   end
 
   def as_a_user_i_login user

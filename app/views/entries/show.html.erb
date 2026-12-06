@@ -4,14 +4,20 @@
 <% own = @entry.user == current_user %>
 <% editable = own && !tournament.locked? %>
 <% total = @bracket.slots_bottom_up.size %>
+<% standing = @standings&.row_for(@entry) %>
+<% details = [
+     ("#{standing.place} of #{@standings.rows.size}" if standing),
+     ("#{standing.score.max_points} max" if standing),
+     ("by #{@entry.user.email}" unless own)
+   ].compact.join(" · ") %>
 
 <%= render "ui/page_header",
       eyebrow: link_to("#{@entry.group_tournament.group.name} · #{tournament.name}", group_tournament_path(@entry.group_tournament)),
       title: @entry.name,
       lede: safe_join([
         pick_lock_status(tournament),
-        (render("ui/badge", label: pluralize(@entry.score.points, "point"), tone: "highlight") if tournament.locked?),
-        (tag.span("by #{@entry.user.email}", class: "text-muted") unless own)
+        (render("ui/badge", label: pluralize(standing.score.points, "point"), tone: "highlight") if standing),
+        (tag.span(details, class: "text-muted") if details.present?)
       ].compact, " ") %>
 
 <% if editable %>

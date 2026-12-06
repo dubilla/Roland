@@ -8,7 +8,8 @@ class GroupTournamentsController < ApplicationController
   end
 
   def show
-    @group_tournament = GroupTournament.includes(:entries).find(params[:id])
+    @group_tournament = GroupTournament.includes(entries: :user).find(params[:id])
+    @standings = Standings.new(@group_tournament) if @group_tournament.tournament.locked?
   end
 
   private

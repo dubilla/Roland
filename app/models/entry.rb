@@ -3,12 +3,10 @@ class Entry < ApplicationRecord
   belongs_to :group_tournament
   has_many :picks, dependent: :destroy
 
+  validates :name, presence: true
+
   delegate :tournament, to: :group_tournament
   delegate :matchups, to: :tournament
-
-  def score
-    EntryScore.new(picks, tournament.slot_depth)
-  end
 
   def assign_picks(entrant_ids_by_slot_id)
     choices = entrant_ids_by_slot_id.to_h do |slot_id, entrant_id|
