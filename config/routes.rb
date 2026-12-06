@@ -35,6 +35,7 @@ Rails.application.routes.draw do
       resource :draw, only: [:create, :destroy]
     end
     resources :matchups, only: [:update]
+    resources :entries, only: [:index, :show]
   end
 
   # Example resource route with options:
